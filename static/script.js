@@ -143,41 +143,147 @@ function grafoNuevo(id,d) {
   return sec();
 }
 
-/* Gráfico SVG en cada ejercicio. Se actualiza según los valores de la calculadora. */
+/*
+ * Diagramas financieros visibles para los 23 ejercicios.
+ * SVG nativo, sin bibliotecas externas. Fechas cronológicas y importes
+ * derivados de la API tras pulsar Calcular.
+ */
 function dibujarLinea(caja, estructura) {
   caja.replaceChildren();
-  const eventos = (estructura.eventos||[]).filter(p=>Number.isFinite(p.t) && Number.isFinite(p.monto));
-  if (!eventos.length) return;
-  const title=nodo('strong','Línea de tiempo interactiva','grafico-titulo');
-  caja.appendChild(title);
-  caja.appendChild(nodo('p','Entradas (verde), pagos o retiros (dorado) y fechas focales (azul).','grafico-leyenda'));
-  const cont=document.createElement('div');cont.className='grafico-scroll';
-  const ns='http://www.w3.org/2000/svg', SVG=(tag,attrs={})=>{const el=document.createElementNS(ns,tag); for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
-  const svg=SVG('svg',{viewBox:'0 0 1000 248',role:'img','aria-label':'Gráfico de línea de tiempo de flujos financieros'});
-  const limites=eventos.map(e=>e.t); const min=Math.min(...limites),max=Math.max(...limites);
-  const span=(max-min)||1; const x=t=>85+(t-min)/span*830;
-  const baseY=127;
-  svg.appendChild(SVG('line',{x1:58,y1:baseY,x2:945,y2:baseY,stroke:'#bad5c3','stroke-width':3,'stroke-linecap':'round'}));
-  const agrupados={};
-  eventos.forEach((e,i)=>{const clave=String(e.t); if(!agrupados[clave])agrupados[clave]=[];agrupados[clave].push(i);});
-  eventos.forEach((e,i)=>{
-    const same=agrupados[String(e.t)];const k=same.indexOf(i);
-    const dir=(e.tipo==='pago'||e.tipo==='salida')?1:-1;
-    const isFocus=e.tipo==='focal';
-    const xx=x(e.t)+(same.length>1?(k-(same.length-1)/2)*35:0);
-    const color=isFocus?'#5287af':(dir===1?'#b88629':'#0e7c4a');
-    const y2=baseY+dir*(isFocus?38:53)-(k%2===1 ? 10:0);
-    svg.appendChild(SVG('line',{x1:xx,y1:baseY,x2:xx,y2:y2,stroke:color,'stroke-width':2.4,'stroke-linecap':'round'}));
-    svg.appendChild(SVG('circle',{cx:xx,cy:baseY,r:5.3,fill:'#fff',stroke:color,'stroke-width':2.6}));
-    const glyph=SVG('polygon',{points:dir===1?`${xx-4},${y2-5} ${xx+4},${y2-5} ${xx},${y2+2}`:`${xx-4},${y2+5} ${xx+4},${y2+5} ${xx},${y2-2}`,fill:color});svg.appendChild(glyph);
-    const texts=[e.etiqueta, e.monto===0?'Referencia / X':moneda(Math.abs(e.monto)),`${cifra(e.t)} ${estructura.unidad||'meses'}`];
-    const tx=Math.min(948,Math.max(52,xx));
-    const text=SVG('text',{'text-anchor':'middle',x:tx,y:dir===-1?Math.max(19,y2-24):Math.min(214,y2+20),fill:'#395846','font-family':'Segoe UI,Arial,sans-serif','font-size':'11.2'});
-    texts.forEach((s,j)=>{const ts=SVG('tspan',{x:tx,dy:j===0?0:14,'font-weight':j===0?650:400});ts.textContent=s;text.appendChild(ts);});
-    svg.appendChild(text);
-    const tooltip=SVG('title');tooltip.textContent=`${e.etiqueta}: ${e.monto===0?'X / referencia':moneda(e.monto)} en ${cifra(e.t)} ${estructura.unidad||'meses'}`;text.appendChild(tooltip);
+  caja.classList.add('diagrama-financiero');
+
+  const datos = estructura && Array.isArray(estructura.eventos) ? estructura.eventos : [];
+  const eventos = datos
+    .filter(p => p && Number.isFinite(Number(p.t)) && Number.isFinite(Number(p.monto)))
+    .map(p => ({ ...p, t: Number(p.t), monto: Number(p.monto) }))
+    .sort((a, b) => a.t - b.t);
+
+  const encabezado = nodo('div', null, 'diagrama-encabezado');
+  const titulos = nodo('div');
+  titulos.appendChild(nodo('span','REPRESENTACIÓN FINANCIERA','diagrama-etiqueta'));
+  titulos.appendChild(nodo('h4','Diagrama de tiempo','diagrama-titulo'));
+  encabezado.appendChild(titulos);
+  encabezado.appendChild(nodo('span',`${eventos.length} movimientos`,'diagrama-conteo'));
+  caja.appendChild(encabezado);
+
+  if (!eventos.length) {
+    caja.appendChild(nodo('p','Completa los datos válidos para visualizar la línea de tiempo.','diagrama-pista'));
+    return;
+  }
+
+  const leyenda = nodo('div',null,'diagrama-leyenda');
+  [['entrada','Entrada / ingreso'],['salida','Pago / salida'],['deuda','Deuda / obligación'],['focal','Fecha focal']].forEach(([clase,nombre]) => {
+    const item = nodo('span',null,'diagrama-leyenda-item');
+    const muestra = nodo('i',null,'diagrama-punto '+clase);
+    muestra.setAttribute('aria-hidden','true');
+    item.append(muestra,document.createTextNode(nombre));
+    leyenda.appendChild(item);
   });
-  cont.appendChild(svg);caja.appendChild(cont);
+  caja.appendChild(leyenda);
+
+  const grupos = [];
+  eventos.forEach(ev => {
+    let grupo = grupos[grupos.length-1];
+    if (!grupo || Math.abs(grupo.t - ev.t) > 1e-8) {
+      grupo={t:ev.t, eventos:[]};
+      grupos.push(grupo);
+    }
+    grupo.eventos.push(ev);
+  });
+
+  const ns='http://www.w3.org/2000/svg';
+  const S=(tipo,atributos={}) => {
+    const el=document.createElementNS(ns,tipo);
+    for(const [k,v] of Object.entries(atributos)) el.setAttribute(k,String(v));
+    return el;
+  };
+  const line=(x1,y1,x2,y2,stroke,width=2,extra={}) => S('line',{x1,y1,x2,y2,stroke,'stroke-width':width,...extra});
+  const txt=(x,y,mensaje,opciones={}) => {
+    const el=S('text',{x,y,'font-family':'Segoe UI,Arial,sans-serif',...opciones});
+    el.textContent=String(mensaje);
+    return el;
+  };
+
+  const numeroTiempo=n => Number.isInteger(n)?String(n):cifra(n);
+  const unidad=estructura.unidad==='días'?'días':'meses';
+  const colores={entrada:'#087a4c',salida:'#bf8525',deuda:'#ae5342',focal:'#2878b4'};
+  const tipoReal = tipo => tipo==='focal'?'focal':tipo==='deuda'?'deuda':(tipo==='pago'||tipo==='salida')?'salida':'entrada';
+  const tituloImporte = ev => {
+    if(ev.tipo==='focal') return 'Referencia temporal';
+    if(Math.abs(ev.monto)<1e-9) return 'X por calcular';
+    return moneda(Math.abs(ev.monto));
+  };
+
+  const maxMismoLado = Math.max(1,...grupos.map(grupo => {
+    let arriba=0,abajo=0;
+    grupo.eventos.forEach(ev => {
+      if(tipoReal(ev.tipo)==='salida') abajo++; else arriba++;
+    });
+    return Math.max(arriba,abajo);
+  }));
+  const alto = Math.max(440, 305 + 74*maxMismoLado);
+  const ejeY = Math.round(alto*0.53);
+  const ancho = Math.max(940,grupos.length*205+105);
+  const margen=115;
+  const pos = i => grupos.length===1 ? ancho/2 : margen+i*(ancho-2*margen)/(grupos.length-1);
+
+  const svg=S('svg',{viewBox:`0 0 ${ancho} ${alto}`,'aria-label':`Diagrama de tiempo financiero con ${eventos.length} movimientos, en ${unidad}`,'role':'img',xmlns:ns});
+  const defs=S('defs');
+  const arrow=S('marker',{id:`arrow-${caja.closest('article')?.id||'grafico'}`,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'});
+  arrow.appendChild(S('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#6d9a7c'}));
+  defs.appendChild(arrow);svg.appendChild(defs);
+  svg.appendChild(S('rect',{x:0,y:0,width:ancho,height:alto,rx:12,fill:'#f8fcf9'}));
+  // La escala espacial es esquemática; los tiempos exactos se indican en cada marca.
+  svg.appendChild(line(58,ejeY,ancho-58,ejeY,'#7ca88d',4,{'stroke-linecap':'round','marker-end':`url(#arrow-${caja.closest('article')?.id||'grafico'})`}));
+  svg.appendChild(txt(ancho-66,ejeY-15,'TIEMPO  →',{'text-anchor':'end','font-size':12,'font-weight':700,fill:'#5e8770'}));
+
+  grupos.forEach((grupo,i) => {
+    const x=pos(i);
+    svg.appendChild(line(x,ejeY-12,x,ejeY+12,'#7ca88d',2));
+    svg.appendChild(S('circle',{cx:x,cy:ejeY,r:7,fill:'#ffffff',stroke:'#6d9a7c','stroke-width':3}));
+    svg.appendChild(txt(x,ejeY+30,`${numeroTiempo(grupo.t)} ${unidad}`,{'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#356348'}));
+    const indices={arriba:0,abajo:0};
+    grupo.eventos.forEach(ev => {
+      const tipo=tipoReal(ev.tipo);
+      const arriba=tipo!=='salida';
+      const k=arriba?indices.arriba++:indices.abajo++;
+      const color=colores[tipo];
+      const desplazamiento=70+70*k;
+      const punta=arriba?ejeY-desplazamiento:ejeY+desplazamiento;
+      const inicio=arriba?ejeY-12:ejeY+12;
+      svg.appendChild(line(x,inicio,x,punta,color,3,{'stroke-linecap':'round'}));
+      const arrowPoints=arriba ? `${x-6},${punta+10} ${x+6},${punta+10} ${x},${punta}` : `${x-6},${punta-10} ${x+6},${punta-10} ${x},${punta}`;
+      svg.appendChild(S('polygon',{points:arrowPoints,fill:color}));
+      const h=51,w=172;
+      const y=arriba?punta-h-5:punta+7;
+      const rectX=x-w/2;
+      svg.appendChild(S('rect',{x:rectX,y,width:w,height:h,rx:8,fill:'#fff',stroke:color,'stroke-width':1.5}));
+      svg.appendChild(S('rect',{x:rectX,y,width:5,height:h,rx:2,fill:color}));
+      const nombre=(ev.etiqueta||'Movimiento').length>26 ? ev.etiqueta.slice(0,24)+'…' : ev.etiqueta;
+      svg.appendChild(txt(x,y+20,nombre,{'text-anchor':'middle','font-size':12,'font-weight':600,fill:'#344f3e'}));
+      svg.appendChild(txt(x,y+39,tituloImporte(ev),{'text-anchor':'middle','font-size':13,'font-weight':750,fill:color}));
+      const pista=S('title');pista.textContent=`${ev.etiqueta}: ${tituloImporte(ev)} en ${numeroTiempo(ev.t)} ${unidad}`;svg.appendChild(pista);
+    });
+  });
+
+  const marco=nodo('div',null,'diagrama-marco');
+  marco.appendChild(svg);
+  caja.appendChild(marco);
+  caja.appendChild(nodo('p','Las distancias son esquemáticas (no están a escala). Los importes y fechas se actualizan al modificar los datos y calcular. En pantallas pequeñas, desliza el gráfico horizontalmente.','diagrama-pista'));
+
+  // Alternativa textual accesible y útil para verificar cada movimiento.
+  const detalle=document.createElement('details');detalle.className='diagrama-detalle';
+  detalle.appendChild(nodo('summary','Ver movimientos del diagrama en tabla'));
+  const tabla=document.createElement('table');
+  const cab=document.createElement('thead');const encabezadoFila=document.createElement('tr');
+  ['Momento','Movimiento','Importe'].forEach(v=>encabezadoFila.appendChild(nodo('th',v)));
+  cab.appendChild(encabezadoFila);tabla.appendChild(cab);
+  const cuerpo=document.createElement('tbody');
+  eventos.forEach(ev=>{
+    const tr=document.createElement('tr');
+    [`${numeroTiempo(ev.t)} ${unidad}`,ev.etiqueta,tituloImporte(ev)].forEach(v=>tr.appendChild(nodo('td',v)));
+    cuerpo.appendChild(tr);
+  });tabla.appendChild(cuerpo);detalle.appendChild(tabla);caja.appendChild(detalle);
 }
 
 function pintarResultado(caja,data) {
@@ -197,7 +303,8 @@ function crearEjercicio(e) {
   article.appendChild(nodo('p',e.enunciado,'enunciado'));
   if(e.advertencia)article.appendChild(nodo('p',e.advertencia,'alerta-fuente'));
   if(e.fuente)article.appendChild(nodo('p','Fuente: '+e.fuente,'fuente-ejercicio'));
-  const plot=nodo('div',null,'grafico-ejercicio');article.appendChild(plot);
+  article.appendChild(nodo('p','Este ejercicio incluye un diagrama de tiempo con fechas y flechas. Lo encontrarás debajo de la calculadora.','diagrama-anuncio'));
+  const plot=nodo('section',null,'grafico-ejercicio');plot.id='diagrama-'+id;
   article.appendChild(nodo('p','DATOS EDITABLES','etiqueta-datos'));
   const form=nodo('form');form.id='form-'+id;
   const campos=nodo('div',null,'campos');
@@ -208,7 +315,7 @@ function crearEjercicio(e) {
   });form.appendChild(campos);
   const acciones=nodo('div',null,'acciones');const boton=nodo('button','Calcular y ver procedimiento','btn-calcular');boton.type='submit';acciones.appendChild(boton);acciones.appendChild(nodo('span','Resultado de referencia: '+e.original,'resultado-original'));form.appendChild(acciones);article.appendChild(form);
   const error=nodo('p',null,'resultado-error');error.hidden=true;error.setAttribute('role','alert');article.appendChild(error);
-  const resultado=nodo('div',null,'resultado');resultado.hidden=true;resultado.setAttribute('aria-live','polite');article.appendChild(resultado);
+  const resultado=nodo('div',null,'resultado');resultado.hidden=true;resultado.setAttribute('aria-live','polite');article.appendChild(resultado);article.appendChild(plot);
   const valores=()=>{const d={};new FormData(form).forEach((v,k)=>{d[k]=Number(v)});return d;};
   const base=()=>e.numero?grafoAntiguo(e.numero,valores()):grafoNuevo(e.codigo,valores());
   dibujarLinea(plot,base());

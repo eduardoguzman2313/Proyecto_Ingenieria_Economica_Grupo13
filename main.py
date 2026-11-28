@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 BASE_DIR = Path(__file__).resolve().parent
-app = FastAPI(title="Ingeniería Económica — Grupo 13", version="1.0.1")
+app = FastAPI(title="Ingeniería Económica — Grupo 13", version="2.0.0")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 
@@ -19,7 +19,7 @@ def inicio():
 
 @app.get("/health", tags=["Sistema"])
 def salud():
-    return {"estado": "ok", "asignatura": "Ingeniería Económica", "ejercicios": 8}
+    return {"estado": "ok", "asignatura": "Ingeniería Económica", "ejercicios": 23}
 
 
 class Entrada(BaseModel):
@@ -316,3 +316,11 @@ def ejercicio_8(d: E8):
         {"etiqueta": "Tasa por fórmula de descuento", "valor": porcentaje(equivalente_tasa_d) + " anual"},
         {"etiqueta": "Descuento implícito de los flujos", "valor": porcentaje(tasa_implicita) + " anual"},
     ], nota=nota)
+
+# 15 ejercicios adicionales de las diapositivas y los talleres con interés compuesto.
+# Conservamos los ocho endpoints anteriores para no romper la web publicada.
+from calculos_compuestos import resolver as resolver_nuevo
+
+@app.post('/api/nuevos/{codigo}', tags=['Interés compuesto'])
+def ejercicio_compuesto(codigo: str, datos: dict[str, float]):
+    return resolver_nuevo(codigo, datos)

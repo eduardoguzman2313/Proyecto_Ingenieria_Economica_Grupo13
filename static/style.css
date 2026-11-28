@@ -99,3 +99,20 @@ footer{text-align:center;color:#88998c;font-size:11.5px;padding:18px 0}
 @media (max-width:1120px){.contenido{padding:24px}.hero-texto{padding:24px}.resumen-datos{display:none}}
 @media (max-width:820px){.layout{flex-direction:column}.sidebar{position:static;width:100%;height:auto;max-height:none;flex:auto;padding:15px 19px}.marca{padding:0 0 10px;gap:4px}.menu-label{margin:13px 0 8px}.menu{max-height:235px;overflow:auto}.sidebar-pie{display:none}.contenido{padding:16px}.hero{grid-template-columns:1fr}.hero-imagen{height:200px;min-height:0;order:-1}.hero-texto{padding:25px}.tarjeta{padding:21px}.lista-integrantes{grid-template-columns:1fr}.resumen{display:block}}
 @media (max-width:560px){.campos,.formulas{grid-template-columns:1fr}.ejercicio{padding:16px}.ejercicio-head{flex-direction:column;gap:8px}.hero-imagen{height:165px}.resultado-principal{font-size:21px}}
+
+/* NUEVA NAVEGACIÓN EN DOS BLOQUES Y GRÁFICOS DINÁMICOS */
+.titulo-bloque{margin:34px 0 18px;border-bottom:2px solid #d9e7dd;padding:18px 8px 14px;scroll-margin-top:20px}
+.titulo-bloque h2{font-size:27px;margin:0 0 5px;color:#135c39}
+.titulo-bloque p{font-size:13px;color:#697c6d;margin:0}
+.submenu-titulo{font-size:10px;color:#e9d88c;letter-spacing:.5px;padding:12px 9px 3px;text-transform:uppercase;font-weight:700}
+.enlaces-fuente{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.enlaces-fuente a{display:inline-flex;border:1px solid #cbded0;border-radius:6px;color:#176b46;background:#f5faf6;padding:8px 10px;font-size:11.5px;text-decoration:none;font-weight:650}
+.enlaces-fuente a:hover{border-color:#138152;background:#eaf6ed}
+.grafico-ejercicio{background:linear-gradient(180deg,#f8fbf8,#f3f8f5);border:1px solid #dcebe0;padding:12px;border-radius:10px;margin:16px 0 20px}
+.grafico-titulo{font-size:12px;color:#285c3e;display:block;margin:0 0 2px}
+.grafico-leyenda{font-size:10.5px;color:#728577;margin:0 0 5px}
+.grafico-scroll{width:100%;overflow-x:auto}
+.grafico-scroll svg{display:block;width:100%;min-width:675px;max-height:260px}
+.fuente-ejercicio{font-size:11px;color:#798c7d;margin:5px 0}
+.alerta-fuente{border-left:3px solid #c79d3c;background:#fff9e9;color:#77571a;padding:11px;font-size:12px;line-height:1.55}
+@media(max-width:820px){.menu{max-height:none;overflow:visible}.sidebar{max-height:none}.submenu a{font-size:12px}.grafico-scroll svg{min-width:650px}.titulo-bloque h2{font-size:24px}}

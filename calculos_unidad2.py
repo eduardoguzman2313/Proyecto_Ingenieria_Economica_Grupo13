@@ -82,7 +82,7 @@ def resolver(codigo: str, datos: dict[str, float]):
         linea.insert(0,item(0,'Fecha focal VP',0,'focal'))
         linea.append(item(n,'Fecha focal VF',0,'focal'))
         return resp(titulo,usd(principal),pasos,linea,
-                    nota='Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.',
+                    nota='',
                     secundarios=[{'etiqueta':'Valor presente','valor':usd(vp)}, {'etiqueta':'Valor futuro','valor':usd(vf)}],unidad='períodos')
 
     a1=d['primer_pago']
@@ -95,7 +95,7 @@ def resolver(codigo: str, datos: dict[str, float]):
             raise HTTPException(422,'El incremento no debe producir pagos nulos ni negativos.')
         regla=f'Aₜ = {usd(a1)} + (t−1) × {usd(g)}'
         titulo='Gradiente aritmético: mantenimiento creciente o decreciente'
-        nota='Ejercicio del PDF lc2, páginas 9 y 10. En la página 10 se muestra una fórmula geométrica junto a un ejemplo aritmético; aquí se usa correctamente la regla aritmética de la página 6.'
+        nota='Pagos que aumentan en una cantidad fija en cada período.'
     else:
         g=d['crecimiento']/100
         if not -1<g<=10:
@@ -103,7 +103,7 @@ def resolver(codigo: str, datos: dict[str, float]):
         pagos=[a1*(1+g)**(t-1) for t in range(1,n+1)]
         regla=f'Aₜ = {usd(a1)} × (1 + {fnum(g,6)})^(t−1)'
         titulo='Gradiente geométrico: pagos que varían porcentualmente'
-        nota='Práctica didáctica basada en la secuencia de lc2.pdf, página 7; la tasa financiera es un dato de práctica, no un enunciado oficial.'
+        nota='Pagos que cambian a una tasa porcentual constante por período.'
     vp=sum(p/(1+i)**t for t,p in enumerate(pagos,1))
     vf=sum(p*(1+i)**(n-t) for t,p in enumerate(pagos,1))
     linea=[item(0,'Valor presente',0,'focal')]

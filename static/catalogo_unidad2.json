@@ -5,9 +5,9 @@
     "contenedor": "lista-compuesto-tasas",
     "titulo": "Tasa efectiva equivalente a una tasa nominal",
     "tipo": "Conversión nominal → efectiva",
-    "enunciado": "Práctica didáctica: una entidad anuncia 18 % nominal anual convertible bimestralmente (6 veces por año). Calcula la tasa efectiva anual equivalente.",
+    "enunciado": "una entidad anuncia 18 % nominal anual convertible bimestralmente (6 veces por año). Calcula la tasa efectiva anual equivalente.",
     "original": "19,4052 % anual",
-    "fuente": "Práctica adicional creada para el temario del parcial; no es un enunciado de los PDF",
+    "fuente": "Ejemplo de aplicación · Tasas equivalentes",
     "campos": [
       [
         "tasa_nominal",
@@ -32,9 +32,9 @@
     "contenedor": "lista-anualidades",
     "titulo": "Valor presente de anualidad ordinaria",
     "tipo": "Anualidad vencida · VP",
-    "enunciado": "Práctica didáctica: se pagarán $250 al FINAL de cada mes durante 12 meses con una tasa efectiva mensual del 1 %. ¿Cuánto equivalen hoy esas cuotas?",
+    "enunciado": "se pagarán $250 al FINAL de cada mes durante 12 meses con una tasa efectiva mensual del 1 %. ¿Cuánto equivalen hoy esas cuotas?",
     "original": "$2.813,77",
-    "fuente": "lc1.pdf · Fórmula de valor presente ordinaria, página 6 · Ejemplo de práctica nuevo",
+    "fuente": "Ejemplo de aplicación · Fórmulas de anualidades",
     "campos": [
       [
         "renta",
@@ -66,9 +66,9 @@
     "contenedor": "lista-anualidades",
     "titulo": "Monto de anualidad ordinaria",
     "tipo": "Anualidad vencida · VF",
-    "enunciado": "Práctica didáctica: se depositan $250 al FINAL de cada mes durante 12 meses al 1 % mensual. ¿Cuál será el monto acumulado?",
+    "enunciado": "se depositan $250 al FINAL de cada mes durante 12 meses al 1 % mensual. ¿Cuál será el monto acumulado?",
     "original": "$3.170,63",
-    "fuente": "lc1.pdf · Fórmula de monto acumulado ordinaria, página 6 · Ejemplo de práctica nuevo",
+    "fuente": "Ejemplo de aplicación · Fórmulas de anualidades",
     "campos": [
       [
         "renta",
@@ -100,9 +100,9 @@
     "contenedor": "lista-anualidades",
     "titulo": "Valor presente de anualidad anticipada",
     "tipo": "Anualidad anticipada · VP",
-    "enunciado": "Práctica didáctica: se pagan $250 al INICIO de cada mes durante 12 meses, a tasa efectiva mensual del 1 %. ¿Cuál es el valor presente?",
+    "enunciado": "se pagan $250 al INICIO de cada mes durante 12 meses, a tasa efectiva mensual del 1 %. ¿Cuál es el valor presente?",
     "original": "$2.841,91",
-    "fuente": "lc1.pdf · Fórmula de valor presente anticipada, página 6 · Ejemplo de práctica nuevo",
+    "fuente": "Ejemplo de aplicación · Fórmulas de anualidades",
     "campos": [
       [
         "renta",
@@ -134,9 +134,9 @@
     "contenedor": "lista-anualidades",
     "titulo": "Monto de anualidad anticipada",
     "tipo": "Anualidad anticipada · VF",
-    "enunciado": "Práctica didáctica: se depositan $250 al INICIO de cada mes durante 12 meses, a tasa efectiva mensual del 1 %. ¿Cuál es el monto al final del mes 12?",
+    "enunciado": "se depositan $250 al INICIO de cada mes durante 12 meses, a tasa efectiva mensual del 1 %. ¿Cuál es el monto al final del mes 12?",
     "original": "$3.202,33",
-    "fuente": "lc1.pdf · Fórmula de monto acumulado anticipada, página 6 · Ejemplo de práctica nuevo",
+    "fuente": "Ejemplo de aplicación · Fórmulas de anualidades",
     "campos": [
       [
         "renta",
@@ -168,7 +168,7 @@
     "contenedor": "lista-gradientes",
     "titulo": "Mantenimiento con gradiente aritmético",
     "tipo": "Gradiente aritmético · VP y VF",
-    "enunciado": "Ejercicio de lc2.pdf: una empresa incurre en $1.000 de mantenimiento al final del año 1. El gasto aumenta $200 cada año durante cinco años. A una tasa efectiva anual del 10 %, calcula el valor presente y el valor futuro al finalizar el quinto año.",
+    "enunciado": "una empresa incurre en $1.000 de mantenimiento al final del año 1. El gasto aumenta $200 cada año durante cinco años. A una tasa efectiva anual del 10 %, calcula el valor presente y el valor futuro al finalizar el quinto año.",
     "original": "$5.163,15",
     "fuente": "lc2.pdf · Ejercicio aplicado de gradiente aritmético, páginas 9 y 10",
     "campos": [
@@ -209,9 +209,9 @@
     "contenedor": "lista-gradientes",
     "titulo": "Pagos con gradiente geométrico",
     "tipo": "Gradiente geométrico · VP y VF",
-    "enunciado": "Práctica didáctica basada en la serie de lc2.pdf: los pagos son $1.000, $1.050, $1.102,50 y $1.157,63, aumentando 5 % por período. Con tasa financiera efectiva del 10 % por período, calcula el valor presente y el futuro.",
+    "enunciado": "los pagos son $1.000, $1.050, $1.102,50 y $1.157,63, aumentando 5 % por período. Con tasa financiera efectiva del 10 % por período, calcula el valor presente y el futuro.",
     "original": "$3.395,86",
-    "fuente": "lc2.pdf · Serie geométrica ilustrativa página 7; tasa financiera añadida para el ejercicio",
+    "fuente": "Ejemplo de aplicación · Serie de gradiente geométrico",
     "campos": [
       [
         "primer_pago",

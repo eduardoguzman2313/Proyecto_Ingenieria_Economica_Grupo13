@@ -143,6 +143,29 @@ function grafoNuevo(id,d) {
   return sec();
 }
 
+
+/* Líneas de tiempo de JC4: se calculan con los datos que están en pantalla. */
+function grafoJc4(c,d) {
+  const E=(t,etiqueta,monto,tipo)=>({t,etiqueta,monto,tipo});
+  const P=(unidad,...eventos)=>({unidad,eventos});
+  const m=d.meses||0, j=d.tasa_nominal_anual||0;
+  const R=(monto,tasa,periodos)=>monto*Math.pow(1+tasa,periodos);
+  switch(c) {
+    case 'jc5': return P('meses',E(0,'Capital a invertir',-d.monto_futuro/Math.pow(1+j/1200,m),'salida'),E(m,'Monto futuro',d.monto_futuro,'entrada'));
+    case 'jc6': {const n=(d.anios||0)*6;return P('bimestres',E(0,'Capital inicial',-d.capital,'salida'),E(n,'Monto al finalizar',R(d.capital,j/600,n),'entrada'));}
+    case 'jc7': {const n=j>0?Math.log(2)/Math.log1p(j/5200)/52:0;return P('años',E(0,'Capital C',0,'focal'),E(n,'Capital 2C',0,'focal'));}
+    case 'jc8': return P('años',E(0,'Capital C',0,'focal'),E(d.anios,'Capital multiplicado',0,'focal'));
+    case 'jc9': return P('meses',E(0,'Pagaré inicial',-d.capital,'salida'),E(m,'Monto al vencimiento',R(d.capital,j/1200,m),'entrada'));
+    case 'jc10': {const n=j>0?Math.log(d.monto_futuro/d.capital)/Math.log1p(j/2400)/2:0;return P('meses',E(0,'Capital inicial',-d.capital,'salida'),E(n,'Valor para liquidar',d.monto_futuro,'entrada'));}
+    case 'jc11': {const vp=d.pago_futuro/Math.pow(1+j/1200,m);return P('meses',E(0,'Anticipo',-d.anticipo,'pago'),E(0,'Precio contado',d.anticipo+vp,'focal'),E(m,'Pago diferido',-d.pago_futuro,'pago'));}
+    case 'jc12':return P('meses',E(0,'Precio contado',-d.precio_contado,'salida'),E(m,'Pago aplazado',d.pago_futuro,'entrada'));
+    case 'jc13': {const n=j>0?Math.log(d.monto_futuro/d.capital)/Math.log1p(j/36500):0;return P('días',E(0,'Valor inicial',-d.capital,'salida'),E(n,'Monto final',d.monto_futuro,'entrada'));}
+    case 'jc14': {const q=j/2400;const vp=d.abono_1/Math.pow(1+q,d.mes_1*2)+d.abono_2/Math.pow(1+q,d.mes_2*2);const precio=vp/(1-d.anticipo_pct/100);return P('meses',E(0,'Valor contado',precio,'focal'),E(0,'Anticipo',-precio*d.anticipo_pct/100,'pago'),E(d.mes_1,'Primer abono',-d.abono_1,'pago'),E(d.mes_2,'Segundo abono',-d.abono_2,'pago'));}
+    case 'jc15': {const saldo=d.precio_contado*(1-d.anticipo_pct/100);const n=j>0?Math.log(d.pago_futuro/saldo)/Math.log1p(j/5200):0;return P('semanas',E(0,'Valor contado',d.precio_contado,'focal'),E(0,'Anticipo',-d.precio_contado*d.anticipo_pct/100,'pago'),E(n,'Pago final',-d.pago_futuro,'pago'));}
+  }
+  return P('meses');
+}
+
 /* Unidad 2: diagramas de anualidades, gradientes y equivalencia nominal/efectiva. */
 function grafoUnidad2(codigo,d) {
   const e=(t,etiqueta,monto,tipo)=>({t,etiqueta,monto,tipo});
@@ -230,7 +253,7 @@ function dibujarLinea(caja, estructura) {
   };
 
   const numeroTiempo=n => Number.isInteger(n)?String(n):cifra(n);
-  const unidad=['días','meses','años','períodos','capitalizaciones'].includes(estructura.unidad) ? estructura.unidad : 'meses';
+  const unidad=['días','meses','años','períodos','capitalizaciones','bimestres','semanas','quincenas'].includes(estructura.unidad) ? estructura.unidad : 'meses';
   const colores={entrada:'#087a4c',salida:'#bf8525',deuda:'#ae5342',focal:'#2878b4'};
   const tipoReal = tipo => tipo==='focal'?'focal':tipo==='deuda'?'deuda':(tipo==='pago'||tipo==='salida')?'salida':'entrada';
   const tituloImporte = ev => {
@@ -328,7 +351,6 @@ function crearEjercicio(e, solucionOriginal) {
   article.appendChild(nodo('p',e.enunciado,'enunciado'));
   if(e.advertencia)article.appendChild(nodo('p',e.advertencia,'alerta-fuente'));
   if(e.fuente)article.appendChild(nodo('p','Fuente: '+e.fuente,'fuente-ejercicio'));
-  article.appendChild(nodo('p','Este ejercicio incluye un diagrama de tiempo con fechas y flechas. Lo encontrarás debajo de la calculadora.','diagrama-anuncio'));
   const plot=nodo('section',null,'grafico-ejercicio');plot.id='diagrama-'+id;
   article.appendChild(nodo('p','DATOS EDITABLES','etiqueta-datos'));
   const form=nodo('form');form.id='form-'+id;
@@ -342,7 +364,7 @@ function crearEjercicio(e, solucionOriginal) {
   const error=nodo('p',null,'resultado-error');error.hidden=true;error.setAttribute('role','alert');article.appendChild(error);
   const resultado=nodo('div',null,'resultado');resultado.hidden=true;resultado.setAttribute('aria-live','polite');article.appendChild(resultado);article.appendChild(plot);
   const valores=()=>{const d={};new FormData(form).forEach((v,k)=>{d[k]=Number(v)});return d;};
-  const base=()=>e.numero?grafoAntiguo(e.numero,valores()):(e.api==='unidad2'?grafoUnidad2(e.codigo,valores()):grafoNuevo(e.codigo,valores()));
+  const base=()=>e.numero?grafoAntiguo(e.numero,valores()):(e.api==='unidad2'?grafoUnidad2(e.codigo,valores()):e.api==='jc4'?grafoJc4(e.codigo,valores()):grafoNuevo(e.codigo,valores()));
   // Cada ejercicio muestra la solución completa del enunciado desde su primera carga.
   // Los resultados están calculados con el mismo motor FastAPI (archivo de datos estático).
   const avisoCambio=nodo('p','Los datos han cambiado. Pulsa «Calcular y ver procedimiento» para actualizar el resultado.','solucion-pendiente');
@@ -358,7 +380,7 @@ function crearEjercicio(e, solucionOriginal) {
     avisoCambio.hidden=true;
     return true;
   };
-  dibujarLinea(plot,base());
+  dibujarLinea(plot,solucionOriginal?.respuesta?.grafico || base());
   if(solucionOriginal && !mostrarSolucionOriginal()) {
     avisoCambio.textContent='La solución inicial no coincide con los datos de este ejercicio. Utiliza «Calcular y ver procedimiento».';
     avisoCambio.hidden=false;
@@ -376,7 +398,7 @@ function crearEjercicio(e, solucionOriginal) {
     boton.disabled=true;boton.textContent='Calculando…';error.hidden=true;resultado.hidden=true;
     const data=valores();
     try{
-      const endpoint=e.numero?`/api/ejercicios/${e.numero}`:(e.api==='unidad2'?`/api/unidad2/${e.codigo}`:`/api/nuevos/${e.codigo}`);
+      const endpoint=e.numero?`/api/ejercicios/${e.numero}`:(e.api==='unidad2'?`/api/unidad2/${e.codigo}`:e.api==='jc4'?`/api/jc4/${e.codigo}`:`/api/nuevos/${e.codigo}`);
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const json=await response.json();
       if(!response.ok){const detalle=typeof json.detail==='string'?json.detail:json.detail?.[0]?.msg||'Revisa los valores.';throw new Error(detalle);}
@@ -394,11 +416,14 @@ async function iniciar() {
     const extraResp=await fetch('/static/catalogo_unidad2.json?v=parcial-4');
     if(!extraResp.ok) throw new Error('No se pudo cargar el catálogo de anualidades y gradientes.');
     const unidad2=await extraResp.json();
-    const solucionesResp=await fetch('/static/soluciones_originales.json?v=soluciones-30-1');
+    const jc4Resp=await fetch('/static/catalogo_jc4.json?v=parcial-41-1');
+    if(!jc4Resp.ok)throw new Error('No se pudo cargar el catálogo de interés compuesto JC4.');
+    const jc4=await jc4Resp.json();
+    const solucionesResp=await fetch('/static/soluciones_originales.json?v=parcial-41-1');
     if(!solucionesResp.ok) throw new Error('No se pudieron cargar los ejercicios resueltos.');
     const solucionesJson=await solucionesResp.json();
     const soluciones=solucionesJson.ejercicios || {};
-    const todos=[...ejercicios,...nuevos,...unidad2];
+    const todos=[...ejercicios,...nuevos,...unidad2,...jc4];
     for(const e of todos){
       const cont=document.getElementById(e.contenedor);
       if(cont)cont.appendChild(crearEjercicio(e,soluciones[String(e.numero??e.codigo)]));
@@ -410,7 +435,7 @@ async function iniciar() {
       const id=location.hash.slice(1);
       if(!id) return;
       let nav='nav-simple';
-      if(['interes-compuesto','tasas-equivalentes-compuestas','ecuaciones-valor-equivalente'].includes(id) || /^ejercicio-(c|f|t|te1)/.test(id)) nav='nav-compuesto';
+      if(['interes-compuesto','tasas-equivalentes-compuestas','ecuaciones-valor-equivalente'].includes(id) || /^ejercicio-(c|f|t|te1|jc)/.test(id)) nav='nav-compuesto';
       if(['anualidades','tipos-anualidades'].includes(id) || /^ejercicio-a[1-4]$/.test(id)) nav='nav-anualidades';
       if(['gradientes','tipos-gradientes'].includes(id) || /^ejercicio-g[12]$/.test(id)) nav='nav-gradientes';
       document.getElementById(nav)?.setAttribute('open','');

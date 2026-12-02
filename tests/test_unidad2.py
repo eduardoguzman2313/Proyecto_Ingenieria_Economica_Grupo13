@@ -53,7 +53,7 @@ def test_api_inexistente():
 
 
 def test_catalogos_y_pdfs():
-    assert client.get('/health').json()['ejercicios']==30
+    assert client.get('/health').json()['ejercicios']==41
     assert len(json.loads(client.get('/static/catalogo_unidad2.json').text))==7
     assert len(json.loads(client.get('/static/catalogo_nuevos.json').text))==15
     for archivo in ['lc1_anualidades.pdf','lc2_gradientes.pdf']:

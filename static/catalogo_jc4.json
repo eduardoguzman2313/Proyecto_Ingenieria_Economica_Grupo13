@@ -1,0 +1,381 @@
+[
+  {
+    "codigo": "jc5",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 5 · Capital inicial",
+    "tipo": "Valor presente",
+    "enunciado": "Calcular el capital necesario para obtener $13.000 dentro de 7 meses, a una tasa nominal anual del 13,6 % capitalizable mensualmente.",
+    "original": "$12.013,87",
+    "fuente": "JC4 · Ejercicio 5",
+    "campos": [
+      [
+        "monto_futuro",
+        "Monto deseado ($)",
+        13000,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        13.6,
+        0,
+        "any"
+      ],
+      [
+        "meses",
+        "Plazo (meses)",
+        7,
+        0.01,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc6",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 6 · Monto acumulado",
+    "tipo": "Valor futuro",
+    "enunciado": "Se depositan $35.000 durante 2 años a una tasa nominal anual del 18,6 % capitalizable bimestralmente. Calcular el monto acumulado.",
+    "original": "$50.486,12",
+    "fuente": "JC4 · Ejercicio 6",
+    "campos": [
+      [
+        "capital",
+        "Capital ($)",
+        35000,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        18.6,
+        0,
+        "any"
+      ],
+      [
+        "anios",
+        "Plazo (años)",
+        2,
+        0.01,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc7",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 7 · Tiempo para duplicar",
+    "tipo": "Plazo",
+    "enunciado": "Determinar cuántos años se necesitan para duplicar un capital al 11,2 % nominal anual convertible semanalmente (52 semanas al año).",
+    "original": "6,1955 años",
+    "fuente": "JC4 · Ejercicio 7",
+    "campos": [
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        11.2,
+        0.0001,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc8",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-tasas",
+    "titulo": "JC4 · Ejercicio 8 · Tasa nominal anual",
+    "tipo": "Conversión de tasa",
+    "enunciado": "Un capital aumenta hasta 1,45 veces su valor inicial en 2 años. Calcular la tasa nominal anual capitalizable quincenalmente (24 quincenas por año).",
+    "original": "18,6503 % nominal anual",
+    "fuente": "JC4 · Ejercicio 8",
+    "campos": [
+      [
+        "factor_crecimiento",
+        "Factor monto / capital",
+        1.45,
+        1.000001,
+        "any"
+      ],
+      [
+        "anios",
+        "Plazo (años)",
+        2,
+        0.01,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc9",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 9 · Valor del pagaré",
+    "tipo": "Valor futuro",
+    "enunciado": "Un pagaré de $35.000 se emite el 3 de marzo y vence el 3 de junio (3 meses), a una tasa nominal anual del 15,3 % con capitalización mensual. Hallar su valor al vencimiento.",
+    "original": "$36.355,89",
+    "fuente": "JC4 · Ejercicio 9",
+    "campos": [
+      [
+        "capital",
+        "Valor inicial del pagaré ($)",
+        35000,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        15.3,
+        0,
+        "any"
+      ],
+      [
+        "meses",
+        "Plazo (meses)",
+        3,
+        0.01,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc10",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 10 · Tiempo de liquidación",
+    "tipo": "Plazo",
+    "enunciado": "Calcular cuántos meses requiere un capital de $175.000 para convertirse en $230.000 a una tasa nominal anual del 24,96 % capitalizable quincenalmente.",
+    "original": "13,2073 meses",
+    "fuente": "JC4 · Ejercicio 10",
+    "campos": [
+      [
+        "capital",
+        "Capital inicial ($)",
+        175000,
+        0.01,
+        "any"
+      ],
+      [
+        "monto_futuro",
+        "Monto para liquidar ($)",
+        230000,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        24.96,
+        1e-05,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc11",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-ecuaciones",
+    "titulo": "JC4 · Ejercicio 11 · Precio de contado",
+    "tipo": "Ecuación de valor",
+    "enunciado": "Una computadora se compra con un anticipo de $5.600 y un pago de $10.000 dentro de 2 meses. Si la tasa nominal anual es 18,72 % convertible mensualmente, hallar el precio de contado.",
+    "original": "$15.295,15",
+    "fuente": "JC4 · Ejercicio 11",
+    "campos": [
+      [
+        "anticipo",
+        "Anticipo hoy ($)",
+        5600,
+        0,
+        "any"
+      ],
+      [
+        "pago_futuro",
+        "Pago futuro ($)",
+        10000,
+        0.01,
+        "any"
+      ],
+      [
+        "meses",
+        "Plazo del pago (meses)",
+        2,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        18.72,
+        0,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc12",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-tasas",
+    "titulo": "JC4 · Ejercicio 12 · Tasa quincenal nominal",
+    "tipo": "Conversión de tasa",
+    "enunciado": "El precio de contado es $4.500 y el pago total a los 5 meses asciende a $5.200. Determinar la tasa nominal anual capitalizable por quincena.",
+    "original": "34,9516 % nominal anual",
+    "fuente": "JC4 · Ejercicio 12",
+    "campos": [
+      [
+        "precio_contado",
+        "Precio de contado ($)",
+        4500,
+        0.01,
+        "any"
+      ],
+      [
+        "pago_futuro",
+        "Pago futuro ($)",
+        5200,
+        0.01,
+        "any"
+      ],
+      [
+        "meses",
+        "Plazo (meses)",
+        5,
+        0.01,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc13",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 13 · Plazo de cancelación",
+    "tipo": "Tiempo diario",
+    "enunciado": "Determinar el tiempo necesario para que $18.750 se conviertan en $21.000 al 16,72 % nominal anual capitalizable diariamente (365 días por año).",
+    "original": "247,4548 días",
+    "fuente": "JC4 · Ejercicio 13",
+    "campos": [
+      [
+        "capital",
+        "Capital ($)",
+        18750,
+        0.01,
+        "any"
+      ],
+      [
+        "monto_futuro",
+        "Monto a cancelar ($)",
+        21000,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        16.72,
+        1e-05,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc14",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-ecuaciones",
+    "titulo": "JC4 · Ejercicio 14 · Precio de impresoras",
+    "tipo": "Ecuación de valor",
+    "enunciado": "Cinco impresoras se compran con un anticipo del 30 % y dos abonos de $7.000 a los 2 meses y $9.000 a los 3 meses. Hallar el precio de contado con tasa nominal anual del 9,6 % convertible quincenalmente.",
+    "original": "$22.394,43",
+    "fuente": "JC4 · Ejercicio 14",
+    "campos": [
+      [
+        "abono_1",
+        "Primer abono ($)",
+        7000,
+        0.01,
+        "any"
+      ],
+      [
+        "mes_1",
+        "Mes del primer abono",
+        2,
+        0.01,
+        "any"
+      ],
+      [
+        "abono_2",
+        "Segundo abono ($)",
+        9000,
+        0.01,
+        "any"
+      ],
+      [
+        "mes_2",
+        "Mes del segundo abono",
+        3,
+        0.01,
+        "any"
+      ],
+      [
+        "anticipo_pct",
+        "Anticipo (%)",
+        30,
+        0,
+        "any",
+        99.99
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        9.6,
+        0,
+        "any"
+      ]
+    ]
+  },
+  {
+    "codigo": "jc15",
+    "api": "jc4",
+    "contenedor": "lista-compuesto-basicos",
+    "titulo": "JC4 · Ejercicio 15 · Semanas hasta el pago",
+    "tipo": "Tiempo semanal",
+    "enunciado": "El precio de contado es $7.850, se paga un anticipo del 35 % y se cancela $5.650 en una fecha posterior. Al 18,6 % nominal anual capitalizable semanalmente, determinar las semanas hasta ese pago.",
+    "original": "28,5461 semanas",
+    "fuente": "JC4 · Ejercicio 15",
+    "campos": [
+      [
+        "precio_contado",
+        "Precio de contado ($)",
+        7850,
+        0.01,
+        "any"
+      ],
+      [
+        "anticipo_pct",
+        "Anticipo (%)",
+        35,
+        0,
+        "any",
+        99.99
+      ],
+      [
+        "pago_futuro",
+        "Pago futuro ($)",
+        5650,
+        0.01,
+        "any"
+      ],
+      [
+        "tasa_nominal_anual",
+        "Tasa nominal anual (%)",
+        18.6,
+        1e-05,
+        "any"
+      ]
+    ]
+  }
+]

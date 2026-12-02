@@ -1,5 +1,5 @@
 {
-  "version": "30-resueltos-1",
+  "version": "41-resueltos-2",
   "ejercicios": {
     "1": {
       "datos": {
@@ -319,7 +319,7 @@
             }
           ]
         },
-        "nota": "Corrección aritmética: la diapositiva indica $4.101,62 para el ejemplo; al aplicar exactamente 5.000/(1,02)^10 resulta $4.101,74.",
+        "nota": "El resultado se obtiene aplicando la fórmula de valor presente compuesto.",
         "secundarios": [],
         "tabla": []
       }
@@ -616,7 +616,7 @@
             }
           ]
         },
-        "nota": "Se respetan las fechas del PDF: retiros iguales a los 2 y 6 meses. La hoja XLSX recibida ubicó ambos al mes 6; por ello su resultado de $11.854,20 NO corresponde al enunciado original.",
+        "nota": "Los dos retiros se sitúan en los meses 2 y 6.",
         "secundarios": [
           {
             "etiqueta": "Total de ambos retiros",
@@ -869,7 +869,7 @@
             }
           ]
         },
-        "nota": "El enunciado NO proporciona una tasa. El 1 % mensual mostrado es una suposición didáctica editable, tomada del Excel; no es una tasa dada por la docente.",
+        "nota": "La tasa de referencia utilizada en el ejemplo es editable.",
         "secundarios": [
           {
             "etiqueta": "Equivalente hoy",
@@ -1167,7 +1167,7 @@
             }
           ]
         },
-        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "nota": "",
         "secundarios": [
           {
             "etiqueta": "Valor presente",
@@ -1287,7 +1287,7 @@
             }
           ]
         },
-        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "nota": "",
         "secundarios": [
           {
             "etiqueta": "Valor presente",
@@ -1407,7 +1407,7 @@
             }
           ]
         },
-        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "nota": "",
         "secundarios": [
           {
             "etiqueta": "Valor presente",
@@ -1527,7 +1527,7 @@
             }
           ]
         },
-        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "nota": "",
         "secundarios": [
           {
             "etiqueta": "Valor presente",
@@ -1606,7 +1606,7 @@
             }
           ]
         },
-        "nota": "Ejercicio del PDF lc2, páginas 9 y 10. En la página 10 se muestra una fórmula geométrica junto a un ejemplo aritmético; aquí se usa correctamente la regla aritmética de la página 6.",
+        "nota": "Pagos que aumentan en una cantidad fija en cada período.",
         "secundarios": [
           {
             "etiqueta": "Valor futuro al final",
@@ -1706,7 +1706,7 @@
             }
           ]
         },
-        "nota": "Práctica didáctica basada en la secuencia de lc2.pdf, página 7; la tasa financiera es un dato de práctica, no un enunciado oficial.",
+        "nota": "Pagos que cambian a una tasa porcentual constante por período.",
         "secundarios": [
           {
             "etiqueta": "Valor futuro al final",
@@ -1740,6 +1740,489 @@
           "Pago",
           "Valor presente"
         ]
+      }
+    },
+    "jc5": {
+      "datos": {
+        "monto_futuro": 13000.0,
+        "tasa_nominal_anual": 13.6,
+        "meses": 7.0
+      },
+      "respuesta": {
+        "titulo": "Capital inicial requerido",
+        "resultado": "$12.013,87",
+        "pasos": [
+          "Tasa nominal anual convertible mensualmente: i = j / 12.",
+          "i = 13,6 % / 12 = 1,1333 % por mes.",
+          "Fórmula del valor presente compuesto: C = M / (1+i)^n.",
+          "C = $13.000,00 / (1 + 0,011333333)^7 = $12.013,87."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Capital inicial",
+              "monto": -12013.874757,
+              "tipo": "salida"
+            },
+            {
+              "t": 7.0,
+              "etiqueta": "Monto futuro",
+              "monto": 13000.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "jc6": {
+      "datos": {
+        "capital": 35000.0,
+        "tasa_nominal_anual": 18.6,
+        "anios": 2.0
+      },
+      "respuesta": {
+        "titulo": "Monto acumulado con capitalización bimestral",
+        "resultado": "$50.486,12",
+        "pasos": [
+          "Una tasa nominal anual convertible bimestralmente tiene 6 capitalizaciones por año.",
+          "i = 18,6 % / 6 = 3,1 % bimestral; n = 2 × 6 = 12 bimestres.",
+          "Fórmula: M = C × (1+i)^n.",
+          "M = $35.000,00 × (1 + 0,031)^12 = $50.486,12.",
+          "Interés acumulado = $15.486,12."
+        ],
+        "grafico": {
+          "unidad": "bimestres",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Ahorro inicial",
+              "monto": -35000.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Monto final",
+              "monto": 50486.123781,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Interés generado",
+            "valor": "$15.486,12"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc7": {
+      "datos": {
+        "tasa_nominal_anual": 11.2
+      },
+      "respuesta": {
+        "titulo": "Tiempo necesario para duplicar un capital",
+        "resultado": "6,1955 años",
+        "pasos": [
+          "Para duplicar el capital: M/C = 2.",
+          "Tasa semanal: i = 11,2 % / 52 = 0,2154 %.",
+          "Despeje: n = ln(2) / ln(1+i) (n en semanas).",
+          "n = ln(2) / ln(1 + 0,0021538462) = 322,1648 semanas.",
+          "Años = 322,1648 / 52 = 6,1955 años."
+        ],
+        "grafico": {
+          "unidad": "años",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Capital C",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 6.195476598931719,
+              "etiqueta": "Capital 2C",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Semanas aproximadas",
+            "valor": "322,16"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc8": {
+      "datos": {
+        "factor_crecimiento": 1.45,
+        "anios": 2.0
+      },
+      "respuesta": {
+        "titulo": "Tasa nominal anual convertible quincenalmente",
+        "resultado": "18,6503 % nominal anual",
+        "pasos": [
+          "El monto final equivale a 1,45 veces el capital inicial.",
+          "Número de quincenas: n = 2 × 24 = 48.",
+          "Despeje: j = 24 × [(M/C)^(1/n) − 1].",
+          "j = 24 × [1,45^(1/48) − 1] = 18,6503 % nominal anual."
+        ],
+        "grafico": {
+          "unidad": "años",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor C",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Valor M = C × factor",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Tasa por quincena",
+            "valor": "0,7771 %"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc9": {
+      "datos": {
+        "capital": 35000.0,
+        "tasa_nominal_anual": 15.3,
+        "meses": 3.0
+      },
+      "respuesta": {
+        "titulo": "Valor nominal de un pagaré al vencimiento",
+        "resultado": "$36.355,89",
+        "pasos": [
+          "Tasa nominal anual: 15,3 % convertible mensualmente.",
+          "i = 15,3 % / 12 = 1,275 % mensual; plazo = 3 meses.",
+          "Fórmula: M = C × (1+i)^n.",
+          "M = $35.000,00 × (1 + 0,01275)^3 = $36.355,89."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor emitido",
+              "monto": -35000.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Pagaré al vencer",
+              "monto": 36355.891606,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "jc10": {
+      "datos": {
+        "capital": 175000.0,
+        "monto_futuro": 230000.0,
+        "tasa_nominal_anual": 24.96
+      },
+      "respuesta": {
+        "titulo": "Tiempo de liquidación del capital",
+        "resultado": "13,2073 meses",
+        "pasos": [
+          "Tasa nominal anual convertible quincenalmente: i = j / 24.",
+          "i = 24,96 % / 24 = 1,04 % por quincena.",
+          "Tiempo en quincenas: n = ln(M/C) / ln(1+i).",
+          "n = ln($230.000,00 / $175.000,00) / ln(1 + 0,0104) = 26,4146 quincenas.",
+          "Meses = 26,4146 / 2 = 13,2073."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Capital",
+              "monto": -175000.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 13.207308162648049,
+              "etiqueta": "Monto a liquidar",
+              "monto": 230000.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Plazo en quincenas",
+            "valor": "26,4146"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc11": {
+      "datos": {
+        "anticipo": 5600.0,
+        "pago_futuro": 10000.0,
+        "meses": 2.0,
+        "tasa_nominal_anual": 18.72
+      },
+      "respuesta": {
+        "titulo": "Precio de contado equivalente",
+        "resultado": "$15.295,15",
+        "pasos": [
+          "El precio al contado equivale al anticipo de hoy más el valor presente del pago futuro.",
+          "Tasa mensual: i = 18,72 % / 12 = 1,56 %.",
+          "VP del pago futuro = $10.000,00 / (1 + 0,0156)^2 = $9.695,15.",
+          "Precio contado = anticipo + VP = $5.600,00 + $9.695,15 = $15.295,15."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Anticipo hoy",
+              "monto": -5600.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Precio contado equivalente",
+              "monto": 15295.15185,
+              "tipo": "focal"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Pago diferido",
+              "monto": -10000.0,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Valor presente del pago diferido",
+            "valor": "$9.695,15"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc12": {
+      "datos": {
+        "precio_contado": 4500.0,
+        "pago_futuro": 5200.0,
+        "meses": 5.0
+      },
+      "respuesta": {
+        "titulo": "Tasa nominal anual convertible quincenalmente",
+        "resultado": "34,9516 % nominal anual",
+        "pasos": [
+          "Precio de contado: $4.500,00; pago futuro: $5.200,00.",
+          "Plazo: 5 meses × 2 quincenas/mes = 10 quincenas.",
+          "Fórmula: j = 24 × [(M/C)^(1/n) − 1].",
+          "j = 24 × [($5.200,00 / $4.500,00)^(1/10) − 1] = 34,9516 %."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Precio contado",
+              "monto": -4500.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Pago aplazado",
+              "monto": 5200.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Tasa quincenal",
+            "valor": "1,4563 %"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc13": {
+      "datos": {
+        "capital": 18750.0,
+        "monto_futuro": 21000.0,
+        "tasa_nominal_anual": 16.72
+      },
+      "respuesta": {
+        "titulo": "Tiempo de cancelación de la obligación",
+        "resultado": "247,4548 días",
+        "pasos": [
+          "Tasa diaria: i = 16,72 % / 365 = 0,0458 %.",
+          "n = ln(M/C) / ln(1+i), con n expresado en días.",
+          "n = ln($21.000,00 / $18.750,00) / ln(1 + 0,0004580822) = 247,4548 días.",
+          "Para obtener una fecha calendario exacta se necesita una fecha inicial definida."
+        ],
+        "grafico": {
+          "unidad": "días",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor inicial",
+              "monto": -18750.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 247.45480677021814,
+              "etiqueta": "Monto final",
+              "monto": 21000.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "jc14": {
+      "datos": {
+        "abono_1": 7000.0,
+        "mes_1": 2.0,
+        "abono_2": 9000.0,
+        "mes_2": 3.0,
+        "anticipo_pct": 30.0,
+        "tasa_nominal_anual": 9.6
+      },
+      "respuesta": {
+        "titulo": "Precio de contado de cinco impresoras",
+        "resultado": "$22.394,43",
+        "pasos": [
+          "Los abonos representan el saldo financiado después del anticipo.",
+          "Tasa quincenal: i = 9,6 % / 24 = 0,4 %.",
+          "Abono 1 en fecha 0: $7.000,00 / (1 + 0,004)^4 = $6.889,11.",
+          "Abono 2 en fecha 0: $9.000,00 / (1 + 0,004)^6 = $8.786,99.",
+          "Precio × (1 − 0,3) = $6.889,11 + $8.786,99.",
+          "Precio = ($6.889,11 + $8.786,99) / (1 − 0,3) = $22.394,43."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Anticipo",
+              "monto": -6718.329915,
+              "tipo": "pago"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Valor contado",
+              "monto": 22394.433049,
+              "tipo": "focal"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Abono 1",
+              "monto": -7000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Abono 2",
+              "monto": -9000.0,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Anticipo calculado",
+            "valor": "$6.718,33"
+          },
+          {
+            "etiqueta": "Saldo financiado hoy",
+            "valor": "$15.676,10"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "jc15": {
+      "datos": {
+        "precio_contado": 7850.0,
+        "anticipo_pct": 35.0,
+        "pago_futuro": 5650.0,
+        "tasa_nominal_anual": 18.6
+      },
+      "respuesta": {
+        "titulo": "Tiempo hasta completar el pago",
+        "resultado": "28,5461 semanas",
+        "pasos": [
+          "Anticipo: 35 % del precio $7.850,00.",
+          "Saldo: $7.850,00 × (1 − 0,35) = $5.102,50.",
+          "Tasa semanal: i = 18,6 % / 52 = 0,3577 %.",
+          "Tiempo en semanas: n = ln(pago/saldo) / ln(1+i).",
+          "n = ln($5.650,00 / $5.102,50) / ln(1 + 0,0035769231) = 28,5461 semanas."
+        ],
+        "grafico": {
+          "unidad": "semanas",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Precio de contado",
+              "monto": 7850.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Anticipo",
+              "monto": -2747.5,
+              "tipo": "pago"
+            },
+            {
+              "t": 28.546073705952374,
+              "etiqueta": "Pago final",
+              "monto": -5650.0,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Saldo después del anticipo",
+            "valor": "$5.102,50"
+          }
+        ],
+        "tabla": []
       }
     }
   }

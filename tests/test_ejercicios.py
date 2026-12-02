@@ -85,6 +85,6 @@ class PruebasCalculadoras(unittest.TestCase):
         self.assertEqual(self.client.get('/static/style.css').status_code, 200)
         self.assertEqual(self.client.get('/static/img/agraria-banner.png').status_code, 200)
         self.assertEqual(self.client.get('/static/archivos/Taller_3_Grupo13.xlsx').status_code, 200)
-        self.assertEqual(self.client.get('/health').json()['ejercicios'], 30)
+        self.assertEqual(self.client.get('/health').json()['ejercicios'], 41)
 
 if __name__ == '__main__': unittest.main()

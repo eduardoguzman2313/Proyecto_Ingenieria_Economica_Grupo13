@@ -41,14 +41,14 @@ class TestsNuevos(unittest.TestCase):
         r = self.http.post('/api/nuevos/t1', json=datos).json()
         self.assertEqual(r['resultado'], '$11.500,01')
         self.assertEqual([r['grafico']['eventos'][1]['t'], r['grafico']['eventos'][2]['t']], [2,6])
-        self.assertIn('XLSX', r['nota'])
+        self.assertIn('2 y 6', r['nota'])
 
     def test_diapositiva_usa_resultado_aritmetico_comprobado(self):
         e = next(x for x in CATALOGO if x['codigo'] == 'c2')
         datos = {campo[0]: campo[2] for campo in e['campos']}
         r = self.http.post('/api/nuevos/c2', json=datos).json()
         self.assertEqual(r['resultado'], '$4.101,74')
-        self.assertIn('$4.101,62', r['nota'])
+        self.assertIn('fórmula', r['nota'])
 
     def test_proteger_fechas_incompatibles(self):
         e = next(x for x in CATALOGO if x['codigo'] == 't1')
@@ -57,7 +57,7 @@ class TestsNuevos(unittest.TestCase):
         self.assertEqual(self.http.post('/api/nuevos/t1', json=datos).status_code,422)
 
     def test_servicio_y_archivos(self):
-        self.assertEqual(self.http.get('/health').json()['ejercicios'],30)
+        self.assertEqual(self.http.get('/health').json()['ejercicios'],41)
         self.assertEqual(self.http.get('/').status_code,200)
         for ruta in ('/static/catalogo_nuevos.json','/static/archivos/nuevos1.xlsx','/static/archivos/nuevos2.xlsx','/static/archivos/nuevos_ejercicios.pdf'):
             self.assertEqual(self.http.get(ruta).status_code,200)

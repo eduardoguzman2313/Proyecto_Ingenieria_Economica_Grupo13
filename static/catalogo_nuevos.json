@@ -29,8 +29,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "c2",
@@ -38,7 +37,7 @@
     "titulo": "Ejemplo 2 · Valor presente",
     "tipo": "Descuento compuesto",
     "enunciado": "¿Cuánto se debe invertir hoy para obtener $5.000 dentro de 10 meses al 2 % mensual?",
-    "original": "$4.101,74 (corregido)",
+    "original": "$4.101,74",
     "fuente": "Diapositivas · Ejercicio resuelto 2, página 8",
     "campos": [
       [
@@ -62,8 +61,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": "La diapositiva anota $4.101,62, pero su propia fórmula da $4.101,74."
+    ]
   },
   {
     "codigo": "c3",
@@ -116,8 +114,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "f1",
@@ -184,8 +181,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "f2",
@@ -252,8 +248,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "f3",
@@ -307,8 +302,7 @@
         0,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t1",
@@ -383,8 +377,7 @@
         0,
         "any"
       ]
-    ],
-    "advertencia": "Atención: la hoja XLSX asumía ambos retiros en el mes 6; el PDF original indica meses 2 y 6."
+    ]
   },
   {
     "codigo": "t2",
@@ -452,8 +445,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t3",
@@ -485,8 +477,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t4",
@@ -518,8 +509,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t5",
@@ -572,8 +562,7 @@
         0,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t6",
@@ -612,8 +601,7 @@
         0,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t7",
@@ -652,8 +640,7 @@
         0,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t8",
@@ -685,8 +672,7 @@
         0.01,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   },
   {
     "codigo": "t9",
@@ -746,7 +732,6 @@
         0,
         "any"
       ]
-    ],
-    "advertencia": ""
+    ]
   }
 ]

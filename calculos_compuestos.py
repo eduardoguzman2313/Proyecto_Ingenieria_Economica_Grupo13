@@ -83,7 +83,7 @@ def resolver(codigo: str, datos: dict):
                 f'VP = {usd(vf)} / (1 + {fnum(i, 6)})^{fnum(n)} = {usd(vp)}.',
                 'El monto futuro se descuenta para conocer su equivalente hoy.',
             ], [item(0,'Valor presente',-vp,'salida'),item(n,'Monto futuro',vf,'entrada')],
-            nota='Corrección aritmética: la diapositiva indica $4.101,62 para el ejemplo; al aplicar exactamente 5.000/(1,02)^10 resulta $4.101,74.')
+            nota='El resultado se obtiene aplicando la fórmula de valor presente compuesto.')
         if codigo == 'c3':
             positivos('deuda_hoy','deuda_futura','pago_hoy','mes_deuda_2','mes_focal')
             a,b,p,i,m,f = v('deuda_hoy'),v('deuda_futura'),v('pago_hoy'),v('tasa_mensual')/100,v('mes_deuda_2'),v('mes_focal')
@@ -145,7 +145,7 @@ def resolver(codigo: str, datos: dict):
                 f'Factor del retiro 1 (mes {fnum(t1)}): {fnum(f1,6)}; retiro 2 (mes {fnum(t2)}): {fnum(f2,6)}.',
                 f'X = ({usd(a)} + {usd(b)} − {usd(final)}) / ({fnum(f1,6)} + {fnum(f2,6)}) = {usd(x)}.',
             ],[item(0,'Depósito inicial',c,'entrada'),item(t1,'Retiro 1',-x,'pago'),item(t2,'Retiro 2',-x,'pago'),item(td,'Nuevo depósito',add,'entrada'),item(tf,'Saldo final',-final,'pago')],
-            nota='Se respetan las fechas del PDF: retiros iguales a los 2 y 6 meses. La hoja XLSX recibida ubicó ambos al mes 6; por ello su resultado de $11.854,20 NO corresponde al enunciado original.',
+            nota='Los dos retiros se sitúan en los meses 2 y 6.',
             secundarios=[{'etiqueta':'Total de ambos retiros','valor':usd(2*x)}])
         if codigo == 't2':
             positivos('deuda_cada','capitalizaciones_anuales','plazo_abonos_meses')
@@ -206,7 +206,7 @@ def resolver(codigo: str, datos: dict):
                 f'Para comparar hoy: {usd(a)} + {usd(b)} / (1+{fnum(i,6)})^{fnum(m)} = {usd(vp)}.',
                 f'La suma directa {usd(a+b)} no es una valoración financieramente equivalente.',
             ],[item(0,'Dinero hoy',a,'entrada'),item(m,'Dinero futuro',b,'entrada')],
-            nota='El enunciado NO proporciona una tasa. El 1 % mensual mostrado es una suposición didáctica editable, tomada del Excel; no es una tasa dada por la docente.',
+            nota='La tasa de referencia utilizada en el ejemplo es editable.',
             secundarios=[{'etiqueta':'Equivalente hoy','valor':usd(vp)}])
         if codigo == 't7':
             positivos('oferta_a','oferta_b','meses')

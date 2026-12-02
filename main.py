@@ -19,7 +19,7 @@ def inicio():
 
 @app.get("/health", tags=["Sistema"])
 def salud():
-    return {"estado": "ok", "asignatura": "Ingeniería Económica", "ejercicios": 30}
+    return {"estado": "ok", "asignatura": "Ingeniería Económica", "ejercicios": 41}
 
 
 class Entrada(BaseModel):
@@ -332,3 +332,11 @@ from calculos_unidad2 import resolver as resolver_unidad2
 @app.post('/api/unidad2/{codigo}', tags=['Anualidades, gradientes y tasas'])
 def ejercicio_unidad2(codigo: str, datos: dict[str, float]):
     return resolver_unidad2(codigo, datos)
+
+
+# Ejercicios del archivo JC4 (11 ejercicios de interés compuesto).
+from calculos_jc4 import resolver as resolver_jc4
+
+@app.post('/api/jc4/{codigo}', tags=['Interés compuesto · JC4'])
+def ejercicio_jc4(codigo: str, datos: dict[str, float]):
+    return resolver_jc4(codigo, datos)

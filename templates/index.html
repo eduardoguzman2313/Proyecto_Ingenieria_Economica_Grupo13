@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d5638">
-  <meta name="description" content="Ingeniería Económica Grupo 13 · Calculadoras de interés simple y compuesto con gráficos y procedimientos.">
+  <meta name="description" content="Ingeniería Económica Grupo 13 · Calculadoras de interés simple, compuesto, anualidades y gradientes con diagramas de tiempo.">
   <title>Ingeniería Económica | Grupo 13 · UAE</title>
   <link rel="stylesheet" href="/static/style.css?v=diagramas-v3">
   <script src="/static/script.js?v=diagramas-v3" defer></script>
@@ -17,52 +17,43 @@
       <strong>Ingeniería Económica</strong>
       <span>Proyecto académico interactivo</span>
     </div>
-    <p class="menu-label">CONTENIDOS</p>
-    <nav class="menu" aria-label="Contenido del curso">
-      <a class="menu-item inicio-link" href="#inicio">Inicio</a>
+    <p class="menu-label">TEMAS INCLUIDOS EN EL PRIMER PARCIAL</p>
+    <nav class="menu" aria-label="Temario del primer parcial">
+      <a class="menu-item inicio-link" href="#inicio">Inicio del proyecto</a>
       <details class="nav-grupo" id="nav-simple" open>
         <summary><span>01 · Interés simple</span><small>8</small></summary>
-        <div class="submenu">
-          <a href="#interes-simple">Concepto y fórmulas</a>
-          <span class="submenu-titulo">Interés simple</span>
-          <a href="#ejercicio-1">Ejercicio 1 · Tasa</a>
-          <a href="#ejercicio-2">Ejercicio 2 · Tiempo</a>
-          <a href="#ejercicio-3">Ejercicio 3 · Capital</a>
-          <span class="submenu-titulo">Fecha focal simple</span>
-          <a href="#ejercicio-4">Ejercicio 4 · Tres pagos</a>
-          <a href="#ejercicio-5">Ejercicio 5 · Depósitos</a>
-          <a href="#ejercicio-6">Ejercicio 6 · Deudas</a>
-          <span class="submenu-titulo">Descuento simple y tasa</span>
-          <a href="#ejercicio-7">Ejercicio 7 · Descuento</a>
-          <a href="#ejercicio-8">Ejercicio 8 · Tasa real</a>
+        <div class="submenu submenu-parcial">
+          <a href="#interes-simple" class="tema-principal">Interés simple · conceptos y ejercicios</a>
+          <a href="#descuento-simple">Descuento simple</a>
+          <a href="#diagrama-tiempo">Diagrama de tiempo</a>
+          <a href="#ecuaciones-equivalentes">Ecuaciones equivalentes</a>
+          <a href="#ecuaciones-valor">Ecuaciones de valor</a>
         </div>
       </details>
       <details class="nav-grupo" id="nav-compuesto">
-        <summary><span>02 · Interés compuesto</span><small>15</small></summary>
-        <div class="submenu">
-          <a href="#interes-compuesto">Concepto y fórmulas</a>
-          <span class="submenu-titulo">Diapositivas · Resueltos</span>
-          <a href="#ejercicio-c1">Valor futuro</a>
-          <a href="#ejercicio-c2">Valor presente</a>
-          <a href="#ejercicio-c3">Ecuación de valor</a>
-          <span class="submenu-titulo">Excel · Fecha focal</span>
-          <a href="#ejercicio-f1">Fecha focal: mes 8</a>
-          <a href="#ejercicio-f2">Fecha focal: mes 4</a>
-          <a href="#ejercicio-f3">Fecha focal: noviembre</a>
-          <span class="submenu-titulo">Tarea · 9 ejercicios</span>
-          <a href="#ejercicio-t1">1. Retiros</a>
-          <a href="#ejercicio-t2">2. Abonos</a>
-          <a href="#ejercicio-t3">3. Valor futuro</a>
-          <a href="#ejercicio-t4">4. Valor actual</a>
-          <a href="#ejercicio-t5">5. Deudas</a>
-          <a href="#ejercicio-t6">6. Valor del dinero</a>
-          <a href="#ejercicio-t7">7. Ofertas</a>
-          <a href="#ejercicio-t8">8. Tasa mensual</a>
-          <a href="#ejercicio-t9">9. Línea de tiempo</a>
+        <summary><span>02 · Interés compuesto</span><small>16</small></summary>
+        <div class="submenu submenu-parcial">
+          <a href="#interes-compuesto" class="tema-principal">Interés compuesto · conceptos y ejercicios</a>
+          <a href="#tasas-equivalentes-compuestas">Tasas equivalentes, efectiva y nominal</a>
+          <a href="#ecuaciones-valor-equivalente">Ecuaciones de valor equivalente</a>
+        </div>
+      </details>
+      <details class="nav-grupo" id="nav-anualidades">
+        <summary><span>03 · Anualidades</span><small>4</small></summary>
+        <div class="submenu submenu-parcial">
+          <a href="#anualidades" class="tema-principal">Anualidades · definición y fórmulas</a>
+          <a href="#tipos-anualidades">Tipos de anualidades y ejercicios</a>
+        </div>
+      </details>
+      <details class="nav-grupo" id="nav-gradientes">
+        <summary><span>04 · Gradientes</span><small>2</small></summary>
+        <div class="submenu submenu-parcial">
+          <a href="#gradientes" class="tema-principal">Gradientes · definición</a>
+          <a href="#tipos-gradientes">Tipos de gradientes y ejercicios</a>
         </div>
       </details>
     </nav>
-    <div class="sidebar-pie">Universidad Agraria del Ecuador<br>Grupo 13 · 23 calculadoras</div>
+    <div class="sidebar-pie">Universidad Agraria del Ecuador<br>Grupo 13 · 30 calculadoras</div>
   </aside>
 
   <main class="contenido" id="inicio">
@@ -70,7 +61,7 @@
       <div class="hero-texto">
         <span class="etiqueta">UNIVERSIDAD AGRARIA DEL ECUADOR</span>
         <h1>Proyecto de Ingeniería Económica</h1>
-        <p>Interés simple e interés compuesto. Ejercicios interactivos, procedimientos y gráficos de tiempo.</p>
+        <p>Temas del primer parcial: interés simple, interés compuesto, anualidades y gradientes. Ejercicios interactivos y diagramas de tiempo.</p>
         <span class="grupo-badge">Grupo 13</span>
       </div>
       <div class="hero-imagen"><img src="/static/img/agraria-banner.png" alt="Banner de la Universidad Agraria del Ecuador"></div>
@@ -79,16 +70,18 @@
     <section class="tarjeta resumen">
       <div class="resumen-textos">
         <span class="etiqueta">PLATAFORMA ACADÉMICA</span>
-        <h2>Calculadoras con procedimientos paso a paso</h2>
-        <p>Elige un bloque del menú, modifica los datos de cualquier ejercicio y obtén su resultado con el procedimiento matemático y una línea de tiempo de los flujos.</p>
+        <h2>Temario completo con calculadoras y diagramas de tiempo</h2>
+        <p>Abre cualquiera de los cuatro temas del primer parcial, cambia los datos de un ejercicio y revisa resultado, procedimiento y diagrama de tiempo. Las prácticas didácticas nuevas se identifican claramente.</p>
         <div class="enlaces-fuente">
           <a href="/static/archivos/Taller_3_Grupo13.xlsx" download>Excel inicial · 8 ejercicios ↓</a>
           <a href="/static/archivos/nuevos_ejercicios.pdf" download>Diapositivas PDF ↓</a>
           <a href="/static/archivos/nuevos1.xlsx" download>Excel · Fechas focales ↓</a>
           <a href="/static/archivos/nuevos2.xlsx" download>Excel · 9 ejercicios ↓</a>
+          <a href="/static/archivos/lc1_anualidades.pdf" download>LC1 · Anualidades ↓</a>
+          <a href="/static/archivos/lc2_gradientes.pdf" download>LC2 · Gradientes ↓</a>
         </div>
       </div>
-      <div class="resumen-datos"><strong>23</strong><span>calculadoras</span><strong>2</strong><span>bloques temáticos</span></div>
+      <div class="resumen-datos"><strong>30</strong><span>calculadoras</span><strong>4</strong><span>temas del parcial</span></div>
     </section>
 
     <section class="tarjeta equipo">
@@ -99,37 +92,117 @@
       </ul>
     </section>
 
-    <div class="titulo-bloque" id="interes-simple"><span class="etiqueta">BLOQUE 01</span><h2>Interés simple</h2><p>Todos los ejercicios del taller original: interés simple, fechas focales con tasa simple, descuento anticipado y tasa equivalente.</p></div>
+    <!-- BLOQUE 1 / INTERÉS SIMPLE -->
+    <div class="titulo-bloque" id="interes-simple"><span class="etiqueta">BLOQUE 01 · PRIMER PARCIAL</span><h2>Interés simple</h2><p>Capital, tiempo, tasa y valor presente. Se incluyen descuentos, equivalencias y ecuaciones de valor con factores simples.</p></div>
     <section class="tarjeta tema-seccion" id="concepto">
-      <div class="encabezado-seccion"><span class="etiqueta">FUNDAMENTOS</span><h2>Concepto y fórmulas · Interés simple</h2><p>El interés se calcula únicamente sobre el capital inicial y no se capitaliza.</p></div>
+      <div class="encabezado-seccion"><span class="etiqueta">FUNDAMENTOS</span><h2>Conceptos y fórmulas de interés simple</h2><p>Los intereses no se suman al capital para generar nuevos intereses.</p></div>
       <div class="formulas">
         <div class="formula"><span>Interés</span><strong>I = C × i × n</strong></div>
-        <div class="formula"><span>Monto</span><strong>M = C × (1 + i × n)</strong></div>
+        <div class="formula"><span>Monto futuro</span><strong>M = C × (1 + i × n)</strong></div>
         <div class="formula"><span>Valor presente</span><strong>C = M / (1 + i × n)</strong></div>
-        <div class="formula"><span>Descuento simple</span><strong>D = F × d × n</strong></div>
+        <div class="formula"><span>Tiempo</span><strong>n = I / (C × i)</strong></div>
       </div>
-      <p class="detalle-teorico">C = capital; I = interés; i = tasa por período; n = períodos; M = monto; F = nominal y d = tasa de descuento. La tasa y el tiempo deben utilizar unidades compatibles.</p>
+      <p class="detalle-teorico">C: capital; I: interés; i: tasa decimal por período; n: cantidad de períodos. Siempre utiliza tasa y tiempo con unidades compatibles.</p>
     </section>
-    <section class="tarjeta tema-seccion"><div class="encabezado-seccion"><span class="etiqueta">TALLER ORIGINAL</span><h2>Interés simple · Tres ejercicios</h2></div><div id="lista-interes" class="lista-ejercicios"></div></section>
-    <section class="tarjeta tema-seccion" id="fecha-focal"><div class="encabezado-seccion"><span class="etiqueta">INTERÉS SIMPLE</span><h2>Fechas focales y ecuaciones de valor</h2><p>En estos tres ejercicios se llevan los importes a una fecha común utilizando factores de interés simple.</p></div><div id="lista-focal" class="lista-ejercicios"></div></section>
-    <section class="tarjeta tema-seccion" id="descuento-simple"><div class="encabezado-seccion"><span class="etiqueta">INTERÉS SIMPLE</span><h2>Descuento simple comercial</h2></div><div id="lista-descuento" class="lista-ejercicios"></div></section>
-    <section class="tarjeta tema-seccion" id="tasa-equivalente"><div class="encabezado-seccion"><span class="etiqueta">INTERÉS SIMPLE</span><h2>Tasa real equivalente a descuento</h2></div><div id="lista-equivalente" class="lista-ejercicios"></div></section>
+    <section class="tarjeta tema-seccion"><div class="encabezado-seccion"><span class="etiqueta">TALLER ORIGINAL</span><h2>Ejercicios de interés simple</h2></div><div id="lista-interes" class="lista-ejercicios"></div></section>
+    <section class="tarjeta tema-seccion" id="descuento-simple">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · INTERÉS SIMPLE</span><h2>Descuento simple</h2><p>El descuento comercial se resta del valor nominal para conocer el dinero recibido al inicio.</p></div>
+      <div class="formulas una"><div class="formula"><span>Descuento anticipado</span><strong>D = F × d × n &nbsp; | &nbsp; P = F − D</strong></div></div>
+      <div id="lista-descuento" class="lista-ejercicios"></div>
+    </section>
+    <section class="tarjeta tema-seccion" id="diagrama-tiempo">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · INTERÉS SIMPLE</span><h2>Diagrama de tiempo</h2><p>Se representan los importes y su posición temporal: las entradas, las salidas y la fecha focal.</p></div>
+      <div class="diagrama-guia" aria-label="Ejemplo esquemático de línea de tiempo">
+        <svg viewBox="0 0 800 195" role="img" aria-label="En el momento cero se invierten mil dólares y al mes seis se recibe el capital más intereses" xmlns="http://www.w3.org/2000/svg">
+          <line x1="90" y1="101" x2="710" y2="101" stroke="#477960" stroke-width="4" stroke-linecap="round"/>
+          <path d="M710 101 l-12 -7 v14 z" fill="#477960"/>
+          <circle cx="125" cy="101" r="7" fill="white" stroke="#477960" stroke-width="3"/>
+          <circle cx="670" cy="101" r="7" fill="white" stroke="#477960" stroke-width="3"/>
+          <line x1="125" y1="109" x2="125" y2="153" stroke="#bf8525" stroke-width="3"/>
+          <path d="M117 148 L133 148 L125 164 Z" fill="#bf8525"/>
+          <line x1="670" y1="93" x2="670" y2="50" stroke="#087a4c" stroke-width="3"/>
+          <path d="M662 57 L678 57 L670 43 Z" fill="#087a4c"/>
+          <text x="125" y="184" text-anchor="middle" font-size="14" fill="#375c44">0 meses · capital</text>
+          <text x="670" y="128" text-anchor="middle" font-size="14" fill="#375c44">6 meses</text>
+          <text x="670" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#087a4c">Monto final</text>
+          <text x="125" y="44" text-anchor="middle" font-size="14" fill="#aa771c">Salida de dinero</text>
+        </svg>
+      </div>
+      <p class="detalle-teorico">Este es un ejemplo ilustrativo. Los ejercicios de esta web tienen su propia línea de tiempo interactiva debajo de cada calculadora, con los valores que introduzcas.</p>
+    </section>
+    <section class="tarjeta tema-seccion" id="ecuaciones-equivalentes">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · INTERÉS SIMPLE</span><h2>Ecuaciones equivalentes</h2><p>Las tasas y los valores deben expresarse en una misma base temporal antes de compararse. En el descuento simple, la tasa de descuento y la tasa real del capital recibido no son iguales.</p></div>
+      <div class="formulas una"><div class="formula"><span>Tasa real simple del descuento</span><strong>i = (F − P) / (P × n)</strong></div></div>
+      <div id="lista-equivalente" class="lista-ejercicios"></div>
+    </section>
+    <section class="tarjeta tema-seccion" id="ecuaciones-valor">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · INTERÉS SIMPLE</span><h2>Ecuaciones de valor</h2><p>Se trasladan obligaciones y pagos a una fecha focal común, usando factores de interés simple para resolver la cantidad desconocida.</p></div>
+      <div id="lista-focal" class="lista-ejercicios"></div>
+    </section>
 
-    <div class="titulo-bloque" id="interes-compuesto"><span class="etiqueta">BLOQUE 02</span><h2>Interés compuesto</h2><p>Ejemplos resueltos de las diapositivas, tres cálculos de fechas focales y nueve actividades de la tarea.</p></div>
+    <!-- BLOQUE 2 / INTERÉS COMPUESTO -->
+    <div class="titulo-bloque" id="interes-compuesto"><span class="etiqueta">BLOQUE 02 · PRIMER PARCIAL</span><h2>Interés compuesto</h2><p>Capitalización de intereses, tasas equivalentes, efectivas y nominales; ecuaciones de valor equivalente con varias fechas.</p></div>
     <section class="tarjeta tema-seccion">
-      <div class="encabezado-seccion"><span class="etiqueta">FUNDAMENTOS</span><h2>Concepto y fórmulas · Interés compuesto</h2><p>Los intereses se incorporan al capital y generan nuevos intereses. En fechas focales, cada flujo se capitaliza o descuenta hasta una fecha común.</p></div>
+      <div class="encabezado-seccion"><span class="etiqueta">FUNDAMENTOS</span><h2>Concepto y fórmulas de interés compuesto</h2><p>Los intereses se incorporan al capital y también generan intereses en períodos posteriores.</p></div>
       <div class="formulas">
         <div class="formula"><span>Valor futuro</span><strong>VF = VP × (1 + i)<sup>n</sup></strong></div>
         <div class="formula"><span>Valor presente</span><strong>VP = VF / (1 + i)<sup>n</sup></strong></div>
-        <div class="formula"><span>Tasa efectiva</span><strong>i = (VF / VP)<sup>1/n</sup> − 1</strong></div>
-        <div class="formula"><span>Tasa nominal convertible</span><strong>i = j / m</strong></div>
       </div>
-      <p class="detalle-teorico">Los gráficos de línea de tiempo muestran los meses o días de cada flujo; los cálculos en Python utilizan las fechas y unidades del ejercicio correspondiente.</p>
+      <div id="lista-compuesto-basicos" class="lista-ejercicios"></div>
     </section>
-    <section class="tarjeta tema-seccion"><div class="encabezado-seccion"><span class="etiqueta">DIAPOSITIVAS · EJEMPLOS RESUELTOS</span><h2>Valor futuro, valor presente y ecuación de valor</h2></div><div id="lista-compuesto-ejemplos" class="lista-ejercicios"></div></section>
-    <section class="tarjeta tema-seccion"><div class="encabezado-seccion"><span class="etiqueta">ARCHIVO NUEVOS1.XLSX</span><h2>Fecha focal con interés compuesto</h2><p>Dos fechas focales del mismo préstamo y un pago único con capitalización diaria.</p></div><div id="lista-compuesto-focal" class="lista-ejercicios"></div></section>
-    <section class="tarjeta tema-seccion"><div class="encabezado-seccion"><span class="etiqueta">ARCHIVO NUEVOS2.XLSX · TAREA DOCENTE</span><h2>Nueve ejercicios de interés compuesto</h2><p>Incluye ejercicios numéricos y una explicación interactiva del valor del dinero en el tiempo.</p></div><div id="lista-compuesto-taller" class="lista-ejercicios"></div></section>
+    <section class="tarjeta tema-seccion" id="tasas-equivalentes-compuestas">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · INTERÉS COMPUESTO</span><h2>Tasas equivalentes, efectiva y nominal</h2><p>Para una tasa nominal anual j convertible m veces, la tasa de cada período es j/m y la tasa efectiva anual resulta de capitalizarla m veces.</p></div>
+      <div class="formulas">
+        <div class="formula"><span>Tasa efectiva periódica</span><strong>i = j / m</strong></div>
+        <div class="formula"><span>Tasa efectiva anual</span><strong>TEA = (1 + j/m)<sup>m</sup> − 1</strong></div>
+      </div>
+      <div id="lista-compuesto-tasas" class="lista-ejercicios"></div>
+    </section>
+    <section class="tarjeta tema-seccion" id="ecuaciones-valor-equivalente">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · INTERÉS COMPUESTO</span><h2>Ecuaciones de valor equivalente</h2><p>Se llevan deudas, depósitos y pagos a una misma fecha focal, multiplicando o dividiendo por potencias de (1+i).</p></div>
+      <div id="lista-compuesto-ecuaciones" class="lista-ejercicios"></div>
+    </section>
 
+    <!-- BLOQUE 3 / ANUALIDADES -->
+    <div class="titulo-bloque" id="anualidades"><span class="etiqueta">BLOQUE 03 · PRIMER PARCIAL</span><h2>Anualidades</h2><p>Pagos periódicos, clasificación según el momento del pago y equivalencias de valor presente y futuro.</p></div>
+    <section class="tarjeta tema-seccion">
+      <div class="encabezado-seccion"><span class="etiqueta">SEMANA 6 · LC1</span><h2>Definición y fórmulas de anualidades</h2><p>Una anualidad es una serie de pagos o rentas periódicas; su frecuencia puede ser mensual, semanal, anual u otra.</p></div>
+      <div class="formulas">
+        <div class="formula"><span>Valor presente ordinaria (vencida)</span><strong>VP = R × [1 − (1+i)<sup>−n</sup>] / i</strong></div>
+        <div class="formula"><span>Monto ordinaria</span><strong>VF = R × [(1+i)<sup>n</sup> − 1] / i</strong></div>
+        <div class="formula"><span>Valor presente anticipada</span><strong>VP<sub>ant</sub> = VP<sub>ord</sub> × (1+i)</strong></div>
+        <div class="formula"><span>Monto anticipada</span><strong>VF<sub>ant</sub> = VF<sub>ord</sub> × (1+i)</strong></div>
+      </div>
+      <p class="detalle-teorico">R = renta periódica; i = tasa efectiva por período; n = número de pagos. Cuando i = 0, valor presente y monto son R × n.</p>
+    </section>
+    <section class="tarjeta tema-seccion" id="tipos-anualidades">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · ANUALIDADES</span><h2>Tipos de anualidades</h2><p>Cierta y eventual; ordinaria o vencida y anticipada; inmediata y diferida; simple y general; perpetua.</p></div>
+      <div class="lista-tipos">
+        <div><strong>Cierta / eventual</strong><p>Según se conozcan o dependan de un evento las fechas del plazo.</p></div>
+        <div><strong>Vencida / anticipada</strong><p>Rentas al final o al inicio de cada período.</p></div>
+        <div><strong>Inmediata / diferida</strong><p>Según cuándo empieza la primera renta.</p></div>
+        <div><strong>Simple / general / perpetua</strong><p>Según coincidencia de frecuencias o duración indefinida de los pagos.</p></div>
+      </div>
+      <p class="alerta-fuente"><strong>Sobre el material de la profesora:</strong> lc1.pdf presenta fórmulas y asigna al Grupo 13 «Aplicaciones múltiples», pero no incluye los dos enunciados numéricos del grupo. Las cuatro calculadoras siguientes son <strong>prácticas didácticas adicionales</strong>, no ejercicios atribuidos a la profesora.</p>
+      <div id="lista-anualidades" class="lista-ejercicios"></div>
+    </section>
+
+    <!-- BLOQUE 4 / GRADIENTES -->
+    <div class="titulo-bloque" id="gradientes"><span class="etiqueta">BLOQUE 04 · PRIMER PARCIAL</span><h2>Gradientes</h2><p>Series de pagos que aumentan o disminuyen de forma predecible con el tiempo.</p></div>
+    <section class="tarjeta tema-seccion">
+      <div class="encabezado-seccion"><span class="etiqueta">SEMANA 7 · LC2</span><h2>Concepto y fórmulas de gradientes</h2><p>El cambio puede ser una cantidad constante (gradiente aritmético) o un porcentaje constante (gradiente geométrico).</p></div>
+      <div class="formulas">
+        <div class="formula"><span>Gradiente aritmético</span><strong>A<sub>t</sub> = A<sub>1</sub> + (t−1)G</strong></div>
+        <div class="formula"><span>Gradiente geométrico</span><strong>A<sub>t</sub> = A<sub>1</sub>(1+g)<sup>t−1</sup></strong></div>
+        <div class="formula"><span>Valor presente</span><strong>VP = Σ [A<sub>t</sub> / (1+i)<sup>t</sup>]</strong></div>
+        <div class="formula"><span>Valor futuro al final</span><strong>VF = Σ [A<sub>t</sub>(1+i)<sup>n−t</sup>]</strong></div>
+      </div>
+      <p class="detalle-teorico">A₁: primer pago; G: cambio fijo (puede ser negativo); g: tasa de crecimiento del flujo; i: interés por período; n: períodos.</p>
+    </section>
+    <section class="tarjeta tema-seccion" id="tipos-gradientes">
+      <div class="encabezado-seccion"><span class="etiqueta">SUBTEMA · GRADIENTES</span><h2>Tipos de gradientes y ejercicios</h2><p>Incluye el ejercicio original de mantenimiento ($1.000 + $200 anuales, cinco años, 10 %), y una práctica guiada sobre crecimiento porcentual del 5 %.</p></div>
+      <div id="lista-gradientes" class="lista-ejercicios"></div>
+    </section>
     <footer>Universidad Agraria del Ecuador · Ingeniería Económica · Grupo 13</footer>
   </main>
 </div>

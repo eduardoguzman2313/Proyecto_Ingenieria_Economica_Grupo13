@@ -1,99 +1,65 @@
-# Proyecto de Ingeniería Económica — Grupo 13 (UAE)
+# Ingeniería Económica — Grupo 13 (Universidad Agraria del Ecuador)
 
-Sitio web académico interactivo desarrollado con **FastAPI**, **HTML**, **CSS** y **JavaScript**, con 23 calculadoras individuales y sus líneas de tiempo gráficas.
+Proyecto web académico en **Python / FastAPI, HTML, CSS y JavaScript** con **30 calculadoras y 30 diagramas de tiempo**. Es una ampliación del proyecto ya publicado en Render. Mantiene el mismo repositorio GitHub y el mismo servicio web.
 
-## Contenidos
+## Navegación del primer parcial
 
-La barra lateral se divide exclusivamente en dos bloques desplegables:
+La barra lateral sigue los temas de la imagen proporcionada:
 
-- **Interés simple — 8 ejercicios:** 3 de interés simple directo, 3 de fecha focal con interés simple, 1 de descuento simple y 1 de tasa real equivalente.
-- **Interés compuesto — 15 ejercicios:** 3 ejemplos resueltos de las diapositivas, 3 ejemplos de `nuevos1.xlsx` con fechas focales y 9 actividades de `nuevos2.xlsx`.
+1. **Interés simple (8 calculadoras)**: interés simple, descuento simple, diagrama de tiempo, ecuaciones equivalentes y ecuaciones de valor.
+2. **Interés compuesto (16 calculadoras)**: interés compuesto; tasas equivalentes, efectiva y nominal; ecuaciones de valor equivalente.
+3. **Anualidades (4 calculadoras)**: tipos y fórmulas de anualidades vencidas y anticipadas.
+4. **Gradientes (2 calculadoras)**: gradientes aritméticos y geométricos.
 
-**23 ejercicios / 23 calculadoras / 23 gráficos de línea de tiempo.** Los gráficos responden a los cambios de datos. Los cálculos se realizan en FastAPI. El visitante modifica los números pero no la fórmula ni la incógnita del enunciado.
+Los **23 ejercicios que ya funcionaban no se han eliminado**, y sus rutas originales continúan disponibles.
 
-### Documentos de origen
+## Origen de los nuevos ejercicios
 
-En `static/archivos/` se encuentran los cuatro documentos usados en el sitio, descargables desde la portada:
-- `Taller_3_Grupo13.xlsx` (8 ejercicios originales).
-- `nuevos_ejercicios.pdf` (16 páginas, incluye ejemplos resueltos y 9 actividades).
-- `nuevos1.xlsx` (3 variantes de fecha focal del PDF).
-- `nuevos2.xlsx` (9 ejercicios de la tarea del PDF).
+- `lc1_anualidades.pdf` (semana 6) presenta tipos y fórmulas de anualidades, pero **no proporciona los dos enunciados numéricos del Grupo 13**. Para tener práctica interactiva se agregaron **cuatro ejercicios didácticos propios**, claramente rotulados como ejemplos nuevos. No deben presentarse como los ejercicios oficiales asignados por la docente.
+- `lc2_gradientes.pdf` (semana 7) incluye un **ejercicio resuelto de gradiente aritmético**: primer pago de $1.000, incremento de $200, cinco años, 10 % anual, **VP = $5.163,15** y **VF = $8.315,30**. Este sí se incorporó respetando los datos y resultados originales. La diapositiva de la página 10 mezcla la fórmula geométrica con un planteamiento aritmético; la calculadora utiliza la regla aritmética correcta de la página 6.
+- `lc2_gradientes.pdf` también ilustra un **gradiente geométrico** con pagos 1.000 → 1.050 → 1.102,50 → 1.157,63. Para su calculadora didáctica, se añadió como **hipótesis de práctica** una tasa financiera del 10 % por período.
+- Se añadió además una **práctica propia** sobre conversión nominal a efectiva anual (18 % nominal, seis capitalizaciones por año), para completar el subtema indicado en el temario.
 
-**No se duplican los enunciados del PDF que ya están desarrollados en los dos nuevos Excel**: el PDF y los Excel se cuentan como versiones/soluciones de los mismos 12 problemas. Los ejemplos resueltos de las páginas 7–9 son otros 3 ejercicios.
+En total: 23 ejercicios previos + 7 prácticas/ejercicios adicionales = **30 calculadoras**, todas con procedimiento y diagrama de tiempo. Los PDF originales están incluidos en `static/archivos` para descargarlos desde la web.
 
-## Dos diferencias entre fuentes que corregimos y documentamos
+## Actualizar la versión ya publicada
 
-1. El **ejercicio 1 de la tarea del PDF** dice dos retiros iguales **a los 2 y 6 meses**. `nuevos2.xlsx` colocó ambos en el **mes 6**, supuesto que contradice el enunciado. La calculadora respeta las fechas originales (2 y 6) y muestra **$11.500,01 por retiro**. La hoja calcula $11.854,20 bajo su supuesto distinto. El desacuerdo está indicado también dentro del ejercicio.
-2. El ejemplo resuelto 2 de las diapositivas muestra **$4.101,62**, pero la fórmula escrita `5000/(1,02)^10` da **$4.101,74**. La web utiliza el resultado de la fórmula e incluye la nota.
-3. En la tarea 6 no se proporciona tasa. Se deja **1% mensual como tasa supuesta de ilustración**, editable, nunca como dato obligatorio del enunciado.
+1. **Respalda la carpeta** `D:\desarrollo\Proyecto_Economia`.
+2. Descomprime el ZIP y copia **los archivos y carpetas de su interior** dentro de `D:\desarrollo\Proyecto_Economia`. Selecciona *Reemplazar archivos*. **No borres ni reemplaces `.git` ni `.venv`**.
+3. En VS Code abre esa carpeta. En la terminal ejecuta:
 
-## Ejecutar en Windows
-
-1. Abre `D:\desarrollo\Proyecto_Economia` en VS Code.
-2. Mantén `.venv` y `.git` existentes si estás actualizando desde una versión anterior.
-3. Instala dependencias (si es necesario):
    ```powershell
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
-4. Ejecuta:
-   ```powershell
+   .\.venv\Scripts\python.exe -m pytest -q
    .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
    ```
-5. Visita `http://127.0.0.1:8000/`.
 
-También se puede ejecutar `INICIAR_WINDOWS.bat` en Windows (consulta su contenido antes de usarlo).
+4. Comprueba la web en `http://127.0.0.1:8000/` y el gráfico del gradiente aritmético. Detén el servidor con `Ctrl+C`.
+5. Para publicar la **misma** página de Render:
 
-## Pruebas
+   ```powershell
+   git status
+   git add .
+   git commit -m "Reorganiza parcial y agrega anualidades y gradientes"
+   git push origin main
+   ```
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
+6. En Render / Deploys comprueba que el nuevo commit figura como **Live**. Si Auto Deploy está desactivado, usa **Manual Deploy → Deploy latest commit**. Actualiza el navegador con `Ctrl+F5`.
 
-La ruta `GET /health` devuelve el número `23`. Las 8 rutas originales `POST /api/ejercicios/{1..8}` se conservan; las nuevas utilizan una ruta común `POST /api/nuevos/{codigo}`, pero cada código tiene un cálculo financiero específico.
+Sitio: https://proyecto-ingenieria-economica-grupo13.onrender.com
 
-## Actualizar GitHub y Render
+Repositorio: https://github.com/eduardoguzman2313/Proyecto_Ingenieria_Economica_Grupo13
 
-El repositorio existente es:
+## Estructura clave
 
-https://github.com/eduardoguzman2313/Proyecto_Ingenieria_Economica_Grupo13
+- `main.py`: aplicación y rutas FastAPI, `GET /health` muestra 30 calculadoras.
+- `calculos_compuestos.py`: 15 ejercicios previos de interés compuesto.
+- `calculos_unidad2.py`: 7 calculadoras nuevas de anualidades, gradientes y tasas.
+- `static/catalogo_nuevos.json`: catálogo de 15 ejercicios previos, reordenado por tema.
+- `static/catalogo_unidad2.json`: datos iniciales y enunciados de los 7 nuevos.
+- `static/script.js`: formularios, consumo de API y líneas de tiempo SVG.
+- `static/style.css`: presentación adaptativa, menús y diagramas.
+- `templates/index.html`: portada, temario y secciones.
+- `tests/`: pruebas de regresión y de la ampliación.
 
-Después de copiar el paquete actualizado al directorio local (sin borrar `.git` ni `.venv`):
-
-```powershell
-git status
-git add .
-git commit -m "Agrega interes compuesto y 23 calculadoras con graficos"
-git push origin main
-```
-
-Si Render está conectado al repositorio con despliegue automático, la nueva versión se publicará cuando termine el deploy. Si no, inicia un despliegue manual desde el panel de Render.
-
-Sitio web de producción (versión vigente solo después de realizar el push/despliegue):
-
-https://proyecto-ingenieria-economica-grupo13.onrender.com
-
-## Estructura
-
-```text
-Proyecto_Economia/
-├── main.py                  # 8 calculadoras originales + ruta a las nuevas
-├── calculos_compuestos.py  # Cálculos de las 15 nuevas
-├── templates/index.html    # Dos bloques temáticos
-├── static/
-│   ├── style.css
-│   ├── script.js            # Interfaces, formularios, gráficos SVG
-│   ├── catalogo_nuevos.json
-│   ├── img/agraria-banner.png
-│   └── archivos/            # 4 documentos fuente
-├── tests/
-│   ├── test_ejercicios.py
-│   └── test_nuevos_compuestos.py
-├── requirements.txt
-├── render.yaml
-├── .gitignore
-└── INICIAR_WINDOWS.bat
-```
-
-## Integrantes
-
-Castro Serrano Kevin Daniel; Guzman Angel Eduardo Xavier; Marín Torres Misael Gustavo; Morán Landázuri James Rolando; Vera Carbo Kevin David.
+No hay base de datos ni claves externas. Las calculadoras reciben datos por `POST` JSON. La web no requiere archivos Excel instalados en el servidor para calcular, pero los incluye como materiales descargables.

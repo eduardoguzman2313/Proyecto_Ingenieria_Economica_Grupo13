@@ -57,7 +57,7 @@ class TestsNuevos(unittest.TestCase):
         self.assertEqual(self.http.post('/api/nuevos/t1', json=datos).status_code,422)
 
     def test_servicio_y_archivos(self):
-        self.assertEqual(self.http.get('/health').json()['ejercicios'],23)
+        self.assertEqual(self.http.get('/health').json()['ejercicios'],30)
         self.assertEqual(self.http.get('/').status_code,200)
         for ruta in ('/static/catalogo_nuevos.json','/static/archivos/nuevos1.xlsx','/static/archivos/nuevos2.xlsx','/static/archivos/nuevos_ejercicios.pdf'):
             self.assertEqual(self.http.get(ruta).status_code,200)

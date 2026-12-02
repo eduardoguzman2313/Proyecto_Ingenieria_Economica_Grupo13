@@ -1,7 +1,7 @@
 [
   {
     "codigo": "c1",
-    "contenedor": "lista-compuesto-ejemplos",
+    "contenedor": "lista-compuesto-basicos",
     "titulo": "Ejemplo 1 · Valor futuro",
     "tipo": "Capitalización",
     "enunciado": "Se depositan $2.000 al 3 % efectivo mensual durante 6 meses. ¿Cuál es el monto?",
@@ -34,7 +34,7 @@
   },
   {
     "codigo": "c2",
-    "contenedor": "lista-compuesto-ejemplos",
+    "contenedor": "lista-compuesto-basicos",
     "titulo": "Ejemplo 2 · Valor presente",
     "tipo": "Descuento compuesto",
     "enunciado": "¿Cuánto se debe invertir hoy para obtener $5.000 dentro de 10 meses al 2 % mensual?",
@@ -67,7 +67,7 @@
   },
   {
     "codigo": "c3",
-    "contenedor": "lista-compuesto-ejemplos",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Ejemplo 3 · Ecuación de valor",
     "tipo": "Pago X",
     "enunciado": "Una deuda de $3.000 vence hoy y otra de $2.000 en 2 meses. Se propone pagar $2.000 hoy y X en 3 meses. Tasa del 2 % mensual; fecha focal: mes 3.",
@@ -121,7 +121,7 @@
   },
   {
     "codigo": "f1",
-    "contenedor": "lista-compuesto-focal",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Fecha focal · Mes 8",
     "tipo": "Pago final",
     "enunciado": "Préstamo de $78.000 al 24 % nominal anual convertible mensualmente. Abonos de $18.000 en el mes 1,5 y $30.000 en el mes 4. Calcular el pago final X del mes 8 usando fecha focal en el mes 8.",
@@ -189,7 +189,7 @@
   },
   {
     "codigo": "f2",
-    "contenedor": "lista-compuesto-focal",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Fecha focal · Mes 4",
     "tipo": "Pago final",
     "enunciado": "Resuelva nuevamente el problema anterior, manteniendo el pago X en el mes 8, pero situando la fecha focal en el mes 4.",
@@ -257,7 +257,7 @@
   },
   {
     "codigo": "f3",
-    "contenedor": "lista-compuesto-focal",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Fecha focal · 5 de noviembre",
     "tipo": "Pago único",
     "enunciado": "Una obligación de $30.000 vence el 12 de junio y otra de $45.000 el 10 de diciembre. Sustituir ambas por un pago el 5 de noviembre con tasa del 54 % nominal anual capitalizable diariamente; año comercial de 360 días.",
@@ -312,7 +312,7 @@
   },
   {
     "codigo": "t1",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Tarea 1 · Dos retiros iguales",
     "tipo": "Retiros",
     "enunciado": "Pedro Olivo depositó $25.000 en una cuenta que paga 0,75 % quincenal. Retiró dos cantidades iguales a los 2 y 6 meses, depositó $20.000 a los 9 meses y retiró el saldo total de $24.894,97 a los 12 meses. Calcular cada retiro.",
@@ -388,7 +388,7 @@
   },
   {
     "codigo": "t2",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Tarea 2 · Cuatro abonos",
     "tipo": "Reestructuración",
     "enunciado": "Dos deudas de $180.000 vencen a los 4 y 8 meses. Se reemplazan por cuatro abonos semestrales que comienzan hoy. Los pagos 2 y 3 son el doble del primero y el pago 4 es el triple. Tasa: 18 % nominal anual convertible bimestralmente.",
@@ -457,7 +457,7 @@
   },
   {
     "codigo": "t3",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-basicos",
     "titulo": "Tarea 3 · Valor futuro",
     "tipo": "Capitalización",
     "enunciado": "Se invierten $1.500 al 1,5 % efectivo mensual durante 8 meses. Calcule el valor futuro.",
@@ -490,7 +490,7 @@
   },
   {
     "codigo": "t4",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-basicos",
     "titulo": "Tarea 4 · Valor actual",
     "tipo": "Descuento compuesto",
     "enunciado": "Una obligación de $4.800 vence en 12 meses. Halle su valor actual al 1,2 % mensual.",
@@ -523,7 +523,7 @@
   },
   {
     "codigo": "t5",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Tarea 5 · Sustitución de deudas",
     "tipo": "Pago X",
     "enunciado": "Una deuda de $2.500 vence hoy y otra de $1.800 en 4 meses. Se pagarán $2.000 hoy y X en 6 meses. Tasa efectiva mensual del 1,8 %; fecha focal: mes 6.",
@@ -577,7 +577,7 @@
   },
   {
     "codigo": "t6",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Tarea 6 · El dinero en el tiempo",
     "tipo": "Explicación",
     "enunciado": "Explique por qué no es correcto sumar directamente $1.000 hoy con $1.200 dentro de un año. Se muestra un ejemplo opcional con tasa SUPUESTA de 1 % mensual, no presente en el enunciado.",
@@ -617,7 +617,7 @@
   },
   {
     "codigo": "t7",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Tarea 7 · Dos ofertas",
     "tipo": "Comparación",
     "enunciado": "Compare A) $3.600 hoy y B) $4.000 dentro de 9 meses. Tasa efectiva mensual: 1,1 %. Determine cuál tiene mayor valor equivalente hoy.",
@@ -657,7 +657,7 @@
   },
   {
     "codigo": "t8",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-tasas",
     "titulo": "Tarea 8 · Tasa efectiva mensual",
     "tipo": "Tasa implícita",
     "enunciado": "Una inversión de $2.200 se convierte en $2.600 al cabo de 10 meses. Determine la tasa efectiva mensual.",
@@ -690,7 +690,7 @@
   },
   {
     "codigo": "t9",
-    "contenedor": "lista-compuesto-taller",
+    "contenedor": "lista-compuesto-ecuaciones",
     "titulo": "Tarea 9 · Tres pagos",
     "tipo": "Línea de tiempo",
     "enunciado": "Dibuje una línea de tiempo de pagos de $700 en el mes 2, $900 en el mes 5 y $1.100 en el mes 8. Calcule su equivalente al mes 8 con tasa del 1 % mensual.",

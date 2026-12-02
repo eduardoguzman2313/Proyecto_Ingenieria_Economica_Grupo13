@@ -143,6 +143,31 @@ function grafoNuevo(id,d) {
   return sec();
 }
 
+/* Unidad 2: diagramas de anualidades, gradientes y equivalencia nominal/efectiva. */
+function grafoUnidad2(codigo,d) {
+  const e=(t,etiqueta,monto,tipo)=>({t,etiqueta,monto,tipo});
+  if (codigo==='te1') {
+    const m=d.capitalizaciones||1, tasa=d.tasa_nominal/100;
+    const monto=1000*Math.pow(1+tasa/m,m);
+    return {unidad:'capitalizaciones',eventos:[e(0,'Capital de referencia',-1000,'salida'),e(m,'Monto equivalente',monto,'entrada')]};
+  }
+  const n=Math.max(0,Math.min(120,Math.floor(d.periodos||0)));
+  const eventos=[e(0,'Valor presente',0,'focal')];
+  for(let t=1;t<=n;t++) {
+    if(n>24 && t>3 && t<=n-3 && t%Math.max(1,Math.floor(n/15))!==0)continue;
+    if(codigo.startsWith('a')) {
+      const anticipada=(codigo==='a3'||codigo==='a4');
+      eventos.push(e(anticipada?t-1:t,`Renta ${t}`,-d.renta,'pago'));
+    } else if(codigo==='g1') {
+      eventos.push(e(t,`Pago ${t}`,-(d.primer_pago+(t-1)*d.incremento),'pago'));
+    } else if(codigo==='g2') {
+      eventos.push(e(t,`Pago ${t}`,-(d.primer_pago*Math.pow(1+d.crecimiento/100,t-1)),'pago'));
+    }
+  }
+  eventos.push(e(n,'Fecha focal final',0,'focal'));
+  return {unidad:codigo.startsWith('g')?'años':'períodos',eventos};
+}
+
 /*
  * Diagramas financieros visibles para los 23 ejercicios.
  * SVG nativo, sin bibliotecas externas. Fechas cronológicas y importes
@@ -205,7 +230,7 @@ function dibujarLinea(caja, estructura) {
   };
 
   const numeroTiempo=n => Number.isInteger(n)?String(n):cifra(n);
-  const unidad=estructura.unidad==='días'?'días':'meses';
+  const unidad=['días','meses','años','períodos','capitalizaciones'].includes(estructura.unidad) ? estructura.unidad : 'meses';
   const colores={entrada:'#087a4c',salida:'#bf8525',deuda:'#ae5342',focal:'#2878b4'};
   const tipoReal = tipo => tipo==='focal'?'focal':tipo==='deuda'?'deuda':(tipo==='pago'||tipo==='salida')?'salida':'entrada';
   const tituloImporte = ev => {
@@ -291,7 +316,7 @@ function pintarResultado(caja,data) {
   caja.appendChild(nodo('h4',data.titulo||'Resultado'));
   caja.appendChild(nodo('strong',data.resultado,'resultado-principal'));
   if(data.secundarios?.length){const row=nodo('div',null,'resultado-secundarios');data.secundarios.forEach(x=>row.appendChild(nodo('span',`${x.etiqueta}: ${x.valor}`)));caja.appendChild(row);}
-  if(data.tabla?.length){const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');['Operación','Fecha / tiempo','Valor'].forEach(x=>tr.appendChild(nodo('th',x)));thead.appendChild(tr);table.appendChild(thead);const tb=document.createElement('tbody');data.tabla.forEach(x=>{const r=document.createElement('tr');[x.concepto,x.dato,x.resultado].forEach(y=>r.appendChild(nodo('td',y)));tb.appendChild(r);});table.appendChild(tb);const wrapper=nodo('div',null,'resultado-tabla');wrapper.appendChild(table);caja.appendChild(wrapper);}
+  if(data.tabla?.length){const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');(data.tabla_encabezados || ['Operación','Fecha / tiempo','Valor']).forEach(x=>tr.appendChild(nodo('th',x)));thead.appendChild(tr);table.appendChild(thead);const tb=document.createElement('tbody');data.tabla.forEach(x=>{const r=document.createElement('tr');[x.concepto,x.dato,x.resultado].forEach(y=>r.appendChild(nodo('td',y)));tb.appendChild(r);});table.appendChild(tb);const wrapper=nodo('div',null,'resultado-tabla');wrapper.appendChild(table);caja.appendChild(wrapper);}
   caja.appendChild(nodo('h4','Procedimiento matemático'));const ol=nodo('ol',null,'resultado-pasos');(data.pasos||[]).forEach(x=>ol.appendChild(nodo('li',x)));caja.appendChild(ol);
   if(data.nota)caja.appendChild(nodo('p',data.nota,'resultado-nota'));
   caja.hidden=false;
@@ -317,7 +342,7 @@ function crearEjercicio(e) {
   const error=nodo('p',null,'resultado-error');error.hidden=true;error.setAttribute('role','alert');article.appendChild(error);
   const resultado=nodo('div',null,'resultado');resultado.hidden=true;resultado.setAttribute('aria-live','polite');article.appendChild(resultado);article.appendChild(plot);
   const valores=()=>{const d={};new FormData(form).forEach((v,k)=>{d[k]=Number(v)});return d;};
-  const base=()=>e.numero?grafoAntiguo(e.numero,valores()):grafoNuevo(e.codigo,valores());
+  const base=()=>e.numero?grafoAntiguo(e.numero,valores()):(e.api==='unidad2'?grafoUnidad2(e.codigo,valores()):grafoNuevo(e.codigo,valores()));
   dibujarLinea(plot,base());
   form.addEventListener('input',()=>{resultado.hidden=true;error.hidden=true;dibujarLinea(plot,base());});
   form.addEventListener('submit',async(ev)=>{
@@ -325,7 +350,7 @@ function crearEjercicio(e) {
     boton.disabled=true;boton.textContent='Calculando…';error.hidden=true;resultado.hidden=true;
     const data=valores();
     try{
-      const endpoint=e.numero?`/api/ejercicios/${e.numero}`:`/api/nuevos/${e.codigo}`;
+      const endpoint=e.numero?`/api/ejercicios/${e.numero}`:(e.api==='unidad2'?`/api/unidad2/${e.codigo}`:`/api/nuevos/${e.codigo}`);
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const json=await response.json();
       if(!response.ok){const detalle=typeof json.detail==='string'?json.detail:json.detail?.[0]?.msg||'Revisa los valores.';throw new Error(detalle);}
@@ -339,15 +364,26 @@ async function iniciar() {
   try{
     const resp=await fetch('/static/catalogo_nuevos.json');if(!resp.ok)throw new Error('No se pudo cargar el catálogo adicional.');
     const nuevos=await resp.json();
-    const todos=[...ejercicios,...nuevos];
+    const extraResp=await fetch('/static/catalogo_unidad2.json?v=parcial-4');
+    if(!extraResp.ok) throw new Error('No se pudo cargar el catálogo de anualidades y gradientes.');
+    const unidad2=await extraResp.json();
+    const todos=[...ejercicios,...nuevos,...unidad2];
     for(const e of todos){const cont=document.getElementById(e.contenedor);if(cont)cont.appendChild(crearEjercicio(e));}
     if(window.matchMedia('(max-width: 820px)').matches && !location.hash){
       document.getElementById('nav-simple').open=false;
     }
-    if(location.hash?.startsWith('#ejercicio-')){
-      const id=location.hash.slice(1);if(id.startsWith('ejercicio-c')||id.startsWith('ejercicio-f')||id.startsWith('ejercicio-t'))document.getElementById('nav-compuesto').open=true;
-      requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
-    }
+    const abrirPorHash=()=>{
+      const id=location.hash.slice(1);
+      if(!id) return;
+      let nav='nav-simple';
+      if(['interes-compuesto','tasas-equivalentes-compuestas','ecuaciones-valor-equivalente'].includes(id) || /^ejercicio-(c|f|t|te1)/.test(id)) nav='nav-compuesto';
+      if(['anualidades','tipos-anualidades'].includes(id) || /^ejercicio-a[1-4]$/.test(id)) nav='nav-anualidades';
+      if(['gradientes','tipos-gradientes'].includes(id) || /^ejercicio-g[12]$/.test(id)) nav='nav-gradientes';
+      document.getElementById(nav)?.setAttribute('open','');
+      requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
+    };
+    abrirPorHash();
+    window.addEventListener('hashchange',abrirPorHash);
   }catch(e){const main=document.querySelector('.contenido');if(main)main.prepend(nodo('p','Error al cargar ejercicios: '+e.message,'resultado-error'));}
 }
 iniciar();

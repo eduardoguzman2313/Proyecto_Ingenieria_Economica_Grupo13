@@ -1,0 +1,1746 @@
+{
+  "version": "30-resueltos-1",
+  "ejercicios": {
+    "1": {
+      "datos": {
+        "capital": 110000,
+        "interes": 39875,
+        "anios": 2,
+        "meses": 5
+      },
+      "respuesta": {
+        "titulo": "Tasa de interés simple anual",
+        "resultado": "15 % anual",
+        "pasos": [
+          "Fórmula: i = I / (C × n)",
+          "Tiempo en años: n = 2 + 5/12 = 2,416667",
+          "Sustitución: i = $39.875,00 / ($110.000,00 × 2,416667) × 100",
+          "Tasa anual: i = 15 %"
+        ],
+        "secundarios": [],
+        "nota": "",
+        "tabla": []
+      }
+    },
+    "2": {
+      "datos": {
+        "capital": 85000,
+        "interes": 35700,
+        "tasa_anual": 21
+      },
+      "respuesta": {
+        "titulo": "Tiempo de inversión",
+        "resultado": "2 años",
+        "pasos": [
+          "Fórmula: n = I / (C × i)",
+          "Tasa decimal: i = 21 / 100 = 0,21",
+          "Sustitución: n = $35.700,00 / ($85.000,00 × 0,21)",
+          "Tiempo: n = 2 años (equivalente a 24 meses)"
+        ],
+        "secundarios": [
+          {
+            "etiqueta": "Equivalente en meses",
+            "valor": "24 meses"
+          }
+        ],
+        "nota": "",
+        "tabla": []
+      }
+    },
+    "3": {
+      "datos": {
+        "monto_futuro": 1500,
+        "tasa_anual": 6,
+        "meses": 9
+      },
+      "respuesta": {
+        "titulo": "Capital inicial o valor presente",
+        "resultado": "$1.435,41",
+        "pasos": [
+          "Fórmula: C = M / (1 + i × n)",
+          "Tiempo: n = 9 / 12 = 0,75 años",
+          "Factor simple: 1 + (6 / 100 × 0,75) = 1,045",
+          "Valor presente: C = $1.500,00 / 1,045 = $1.435,41"
+        ],
+        "secundarios": [],
+        "nota": "",
+        "tabla": []
+      }
+    },
+    "4": {
+      "datos": {
+        "tasa_anual": 5.1,
+        "base_dias": 360,
+        "monto_1": 7000,
+        "dias_1": 83,
+        "monto_2": 15500,
+        "dias_2": 125,
+        "monto_3": 10000,
+        "dias_3": 311
+      },
+      "respuesta": {
+        "titulo": "Inversión requerida el 15 de febrero",
+        "resultado": "$31.726,96",
+        "pasos": [
+          "Fórmula de cada pago: C = M / (1 + i × días / base)",
+          "Pago 1: $7.000,00 / (1 + 0,051 × 83/360) = $6.918,65",
+          "Pago 2: $15.500,00 / (1 + 0,051 × 125/360) = $15.230,30",
+          "Pago 3: $10.000,00 / (1 + 0,051 × 311/360) = $9.578,01",
+          "Inversión inicial requerida = $6.918,65 + $15.230,30 + $9.578,01 = $31.726,96"
+        ],
+        "secundarios": [],
+        "nota": "Se usan los días del taller y año comercial. Cada valor presente se redondea a centavos antes de sumarlo, igual que en Excel.",
+        "tabla": [
+          {
+            "concepto": "Pago 1 · 9 de mayo",
+            "dato": "83 días",
+            "resultado": "$6.918,65"
+          },
+          {
+            "concepto": "Pago 2 · 20 de junio",
+            "dato": "125 días",
+            "resultado": "$15.230,30"
+          },
+          {
+            "concepto": "Pago 3 · 23 de diciembre",
+            "dato": "311 días",
+            "resultado": "$9.578,01"
+          }
+        ]
+      }
+    },
+    "5": {
+      "datos": {
+        "tasa_anual": 12.48,
+        "base_dias": 360,
+        "deposito_1": 15000,
+        "dias_1": 145,
+        "deposito_2": 10000,
+        "dias_2": 59,
+        "retiro": 9500,
+        "dias_retiro": 101
+      },
+      "respuesta": {
+        "titulo": "Saldo en la fecha focal: 9 de mayo",
+        "resultado": "$16.125,90",
+        "pasos": [
+          "Fórmula de valor focal: M = C × (1 + i × días / base)",
+          "Los depósitos se suman; el retiro se resta.",
+          "Depósito · 15 de diciembre: $15.000,00 × (1 + 0,1248 × 145/360) = $15.754,00",
+          "Depósito · 11 de marzo: $10.000,00 × (1 + 0,1248 × 59/360) = $10.204,53",
+          "Retiro · 28 de enero: $-9.500,00 × (1 + 0,1248 × 101/360) = $-9.832,63",
+          "Saldo al 9 de mayo: $15.754,00 + $10.204,53 − $9.832,63 = $16.125,90"
+        ],
+        "secundarios": [
+          {
+            "etiqueta": "Interés neto generado",
+            "valor": "$625,90"
+          }
+        ],
+        "nota": "Se mantienen los plazos en días utilizados en el Excel, con base de 360 días. El retiro se considera un flujo negativo.",
+        "tabla": [
+          {
+            "concepto": "Depósito · 15 de diciembre",
+            "dato": "145 días",
+            "resultado": "$15.754,00"
+          },
+          {
+            "concepto": "Depósito · 11 de marzo",
+            "dato": "59 días",
+            "resultado": "$10.204,53"
+          },
+          {
+            "concepto": "Retiro · 28 de enero",
+            "dato": "101 días",
+            "resultado": "$-9.832,63"
+          }
+        ]
+      }
+    },
+    "6": {
+      "datos": {
+        "prestamo_1": 1000,
+        "tasa_prestamo": 4,
+        "plazo_contrato_anios": 1.5,
+        "deuda_2": 2500,
+        "tasa_equivalencia": 5,
+        "pago_hoy": 2000,
+        "vencimiento_1_meses": 6,
+        "vencimiento_2_meses": 9,
+        "focal_meses": 12
+      },
+      "respuesta": {
+        "titulo": "Pago X en la fecha focal",
+        "resultado": "$1.517,75",
+        "pasos": [
+          "Ecuación de valor en la fecha focal: deudas = pago hoy capitalizado + X",
+          "Deuda 1 al vencimiento: $1.000,00 × (1 + 0,04 × 1,5) = $1.060,00",
+          "Deuda 1 en fecha focal: $1.060,00 × (1 + 0,05 × (12 − 6)/12) = $1.086,50",
+          "Deuda 2 en fecha focal: $2.500,00 × (1 + 0,05 × (12 − 9)/12) = $2.531,25",
+          "Pago de hoy en fecha focal: $2.000,00 × (1 + 0,05 × 12/12) = $2.100,00",
+          "X = $1.086,50 + $2.531,25 − $2.100,00 = $1.517,75"
+        ],
+        "secundarios": [
+          {
+            "etiqueta": "Deuda 1 al vencimiento",
+            "valor": "$1.060,00"
+          }
+        ],
+        "nota": "La fecha focal debe ser igual o posterior a los vencimientos para mantener el planteamiento original del taller.",
+        "tabla": []
+      }
+    },
+    "7": {
+      "datos": {
+        "nominal": 30000,
+        "tasa_descuento": 35,
+        "meses": 8
+      },
+      "respuesta": {
+        "titulo": "Capital líquido recibido",
+        "resultado": "$23.000,00",
+        "pasos": [
+          "Fórmulas: D = F × d × n;  P = F − D",
+          "Tiempo: n = 8/12 = 0,666667 años",
+          "Descuento: D = $30.000,00 × 0,35 × 0,666667 = $7.000,00",
+          "Capital líquido: P = $30.000,00 − $7.000,00 = $23.000,00"
+        ],
+        "secundarios": [
+          {
+            "etiqueta": "Descuento aplicado",
+            "valor": "$7.000,00"
+          }
+        ],
+        "nota": "",
+        "tabla": []
+      }
+    },
+    "8": {
+      "datos": {
+        "nominal": 30000,
+        "recibido": 23000,
+        "meses": 8,
+        "tasa_descuento": 35
+      },
+      "respuesta": {
+        "titulo": "Tasa simple real equivalente",
+        "resultado": "45,6522 % anual",
+        "pasos": [
+          "Fórmula principal: i = (F − P) / (P × n)",
+          "Costo financiero: I = $30.000,00 − $23.000,00 = $7.000,00",
+          "Plazo: n = 8/12 = 0,666667 años",
+          "Tasa real: i = $7.000,00 / ($23.000,00 × 0,666667) × 100 = 45,6522 %",
+          "Comprobación desde d: i = d / (1 − d × n) = 45,6522 %"
+        ],
+        "secundarios": [
+          {
+            "etiqueta": "Tasa por fórmula de descuento",
+            "valor": "45,6522 % anual"
+          },
+          {
+            "etiqueta": "Descuento implícito de los flujos",
+            "valor": "35 % anual"
+          }
+        ],
+        "nota": "La comprobación coincide: la tasa de descuento y el capital recibido son coherentes.",
+        "tabla": []
+      }
+    },
+    "c1": {
+      "datos": {
+        "capital": 2000,
+        "tasa_mensual": 3,
+        "meses": 6
+      },
+      "respuesta": {
+        "titulo": "Valor futuro con interés compuesto",
+        "resultado": "$2.388,10",
+        "pasos": [
+          "Fórmula: VF = VP × (1 + i)^n",
+          "VP = $2.000,00; i = 3 % mensual; n = 6 meses.",
+          "VF = $2.000,00 × (1 + 0,03)^6 = $2.388,10.",
+          "Interés ganado = VF − VP = $388,10."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Depósito inicial",
+              "monto": -2000.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Monto futuro",
+              "monto": 2388.104593,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Interés generado",
+            "valor": "$388,10"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "c2": {
+      "datos": {
+        "monto_futuro": 5000,
+        "tasa_mensual": 2,
+        "meses": 10
+      },
+      "respuesta": {
+        "titulo": "Valor presente con interés compuesto",
+        "resultado": "$4.101,74",
+        "pasos": [
+          "Fórmula: VP = VF / (1 + i)^n",
+          "VP = $5.000,00 / (1 + 0,02)^10 = $4.101,74.",
+          "El monto futuro se descuenta para conocer su equivalente hoy."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor presente",
+              "monto": -4101.741499,
+              "tipo": "salida"
+            },
+            {
+              "t": 10.0,
+              "etiqueta": "Monto futuro",
+              "monto": 5000.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "Corrección aritmética: la diapositiva indica $4.101,62 para el ejemplo; al aplicar exactamente 5.000/(1,02)^10 resulta $4.101,74.",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "c3": {
+      "datos": {
+        "deuda_hoy": 3000,
+        "deuda_futura": 2000,
+        "mes_deuda_2": 2,
+        "pago_hoy": 2000,
+        "tasa_mensual": 2,
+        "mes_focal": 3
+      },
+      "respuesta": {
+        "titulo": "Ecuación de valor · Pago X",
+        "resultado": "$3.101,21",
+        "pasos": [
+          "Fecha focal: trasladamos todas las obligaciones y pagos al mismo mes.",
+          "Deuda 1: $3.000,00 × (1+0,02)^3 = $3.183,62.",
+          "Deuda 2: $2.000,00 × (1+0,02)^(3−2) = $2.040,00.",
+          "Pago hoy: $2.000,00 × (1+0,02)^3 = $2.122,42.",
+          "X = $3.183,62 + $2.040,00 − $2.122,42 = $3.101,21."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Deuda 1",
+              "monto": 3000.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Pago hoy",
+              "monto": -2000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Deuda 2",
+              "monto": 2000.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Pago X",
+              "monto": -3101.208,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "f1": {
+      "datos": {
+        "deuda": 78000,
+        "tasa_nominal_anual": 24,
+        "pago_1": 18000,
+        "mes_pago_1": 1.5,
+        "pago_2": 30000,
+        "mes_pago_2": 4,
+        "mes_final": 8,
+        "mes_focal": 8
+      },
+      "respuesta": {
+        "titulo": "Pago final con fecha focal en mes 8",
+        "resultado": "$38.443,84",
+        "pasos": [
+          "Tasa periódica: i = 24% / 12 = 2 % mensual.",
+          "Deuda en mes 8: $78.000,00 × (1+i)^8 = $91.389,43.",
+          "Pago 1 en fecha focal: $18.000,00 × (1+i)^(8−1,5) = $20.472,63.",
+          "Pago 2 en fecha focal: $30.000,00 × (1+i)^(8−4) = $32.472,96.",
+          "Saldo focal: $91.389,43 − $20.472,63 − $32.472,96 = $38.443,84.",
+          "Pago X al mes 8: saldo × (1+i)^(8−8) = $38.443,84.",
+          "Interés total pagado: $18.000,00 + $30.000,00 + $38.443,84 − $78.000,00 = $8.443,84."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Préstamo",
+              "monto": 78000.0,
+              "tipo": "entrada"
+            },
+            {
+              "t": 1.5,
+              "etiqueta": "Pago 1",
+              "monto": -18000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Pago 2",
+              "monto": -30000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Fecha focal",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Pago final X",
+              "monto": -38443.837672,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Interés total",
+            "valor": "$8.443,84"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "f2": {
+      "datos": {
+        "deuda": 78000,
+        "tasa_nominal_anual": 24,
+        "pago_1": 18000,
+        "mes_pago_1": 1.5,
+        "pago_2": 30000,
+        "mes_pago_2": 4,
+        "mes_final": 8,
+        "mes_focal": 4
+      },
+      "respuesta": {
+        "titulo": "Pago final con fecha focal en mes 4",
+        "resultado": "$38.443,84",
+        "pasos": [
+          "Tasa periódica: i = 24% / 12 = 2 % mensual.",
+          "Deuda en mes 4: $78.000,00 × (1+i)^4 = $84.429,71.",
+          "Pago 1 en fecha focal: $18.000,00 × (1+i)^(4−1,5) = $18.913,54.",
+          "Pago 2 en fecha focal: $30.000,00 × (1+i)^(4−4) = $30.000,00.",
+          "Saldo focal: $84.429,71 − $18.913,54 − $30.000,00 = $35.516,16.",
+          "Pago X al mes 8: saldo × (1+i)^(8−4) = $38.443,84.",
+          "Interés total pagado: $18.000,00 + $30.000,00 + $38.443,84 − $78.000,00 = $8.443,84."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Préstamo",
+              "monto": 78000.0,
+              "tipo": "entrada"
+            },
+            {
+              "t": 1.5,
+              "etiqueta": "Pago 1",
+              "monto": -18000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Pago 2",
+              "monto": -30000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Fecha focal",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Pago final X",
+              "monto": -38443.837672,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Interés total",
+            "valor": "$8.443,84"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "f3": {
+      "datos": {
+        "deuda_1": 30000,
+        "deuda_2": 45000,
+        "tasa_nominal_anual": 54,
+        "base_dias": 360,
+        "dias_antes": 146,
+        "dias_despues": 35
+      },
+      "respuesta": {
+        "titulo": "Pago único en la fecha focal",
+        "resultado": "$80.038,94",
+        "pasos": [
+          "Tasa efectiva diaria: 54 % / 360 = 0,15 % diario.",
+          "Deuda 1 trasladada 146 días al futuro: $30.000,00 × (1+0,0015)^146 = $37.338,81.",
+          "Deuda 2 descontada 35 días: $45.000,00 / (1+0,0015)^35 = $42.700,12.",
+          "Pago equivalente: X = $37.338,81 + $42.700,12 = $80.038,94."
+        ],
+        "grafico": {
+          "unidad": "días",
+          "eventos": [
+            {
+              "t": -146.0,
+              "etiqueta": "Deuda 12 junio",
+              "monto": 30000.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Fecha focal 5 noviembre",
+              "monto": -80038.935077,
+              "tipo": "pago"
+            },
+            {
+              "t": 35.0,
+              "etiqueta": "Deuda 10 diciembre",
+              "monto": 45000.0,
+              "tipo": "deuda"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "t1": {
+      "datos": {
+        "deposito_inicial": 25000,
+        "tasa_quincenal": 0.75,
+        "quincenas_por_mes": 2,
+        "mes_retiro_1": 2,
+        "mes_retiro_2": 6,
+        "mes_deposito_2": 9,
+        "deposito_2": 20000,
+        "mes_final": 12,
+        "saldo_final": 24894.97
+      },
+      "respuesta": {
+        "titulo": "Valor de cada retiro igual",
+        "resultado": "$11.500,01",
+        "pasos": [
+          "Fecha focal: mes final. Ambos retiros son iguales, pero ocurren en fechas distintas.",
+          "Depósito inicial acumulado: $25.000,00 × (1+0,0075)^24 = $29.910,34.",
+          "Depósito adicional acumulado: $20.000,00 × (1+0,0075)^6 = $20.917,04.",
+          "Factor del retiro 1 (mes 2): 1,161184; retiro 2 (mes 6): 1,093807.",
+          "X = ($29.910,34 + $20.917,04 − $24.894,97) / (1,161184 + 1,093807) = $11.500,01."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Depósito inicial",
+              "monto": 25000.0,
+              "tipo": "entrada"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Retiro 1",
+              "monto": -11500.007085,
+              "tipo": "pago"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Retiro 2",
+              "monto": -11500.007085,
+              "tipo": "pago"
+            },
+            {
+              "t": 9.0,
+              "etiqueta": "Nuevo depósito",
+              "monto": 20000.0,
+              "tipo": "entrada"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Saldo final",
+              "monto": -24894.97,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "Se respetan las fechas del PDF: retiros iguales a los 2 y 6 meses. La hoja XLSX recibida ubicó ambos al mes 6; por ello su resultado de $11.854,20 NO corresponde al enunciado original.",
+        "secundarios": [
+          {
+            "etiqueta": "Total de ambos retiros",
+            "valor": "$23.000,01"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t2": {
+      "datos": {
+        "deuda_cada": 180000,
+        "mes_deuda_1": 4,
+        "mes_deuda_2": 8,
+        "tasa_nominal_anual": 18,
+        "capitalizaciones_anuales": 6,
+        "plazo_abonos_meses": 6,
+        "factor_pagos_2y3": 2,
+        "factor_pago_4": 3
+      },
+      "respuesta": {
+        "titulo": "Primer abono semestral X",
+        "resultado": "$48.437,77",
+        "pasos": [
+          "Tasa por capitalización: i = 18 % / 6 = 3 %.",
+          "Valor presente de deudas en meses 4 y 8: VP = $329.594,93.",
+          "Factor de pagos [1, 2, 2, 3] = 6,804502.",
+          "Primer abono: X = $329.594,93 / 6,804502 = $48.437,77.",
+          "Abonos siguientes: $96.875,55, $96.875,55 y $145.313,32."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Abono 1",
+              "monto": -48437.774118,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Deuda 1",
+              "monto": 180000.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Abono 2",
+              "monto": -96875.548235,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Deuda 2",
+              "monto": 180000.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Abono 3",
+              "monto": -96875.548235,
+              "tipo": "pago"
+            },
+            {
+              "t": 18.0,
+              "etiqueta": "Abono 4",
+              "monto": -145313.322353,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Abonos 2 y 3",
+            "valor": "$96.875,55 cada uno"
+          },
+          {
+            "etiqueta": "Abono 4",
+            "valor": "$145.313,32"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t3": {
+      "datos": {
+        "capital": 1500,
+        "tasa_mensual": 1.5,
+        "meses": 8
+      },
+      "respuesta": {
+        "titulo": "Valor futuro de la inversión",
+        "resultado": "$1.689,74",
+        "pasos": [
+          "VF = VP × (1 + i)^n",
+          "VF = $1.500,00 × (1+0,015)^8 = $1.689,74.",
+          "Intereses: $1.689,74 − $1.500,00 = $189,74."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Inversión",
+              "monto": -1500.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Valor futuro",
+              "monto": 1689.73888,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Interés",
+            "valor": "$189,74"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t4": {
+      "datos": {
+        "monto_futuro": 4800,
+        "tasa_mensual": 1.2,
+        "meses": 12
+      },
+      "respuesta": {
+        "titulo": "Valor actual de la obligación",
+        "resultado": "$4.159,83",
+        "pasos": [
+          "VP = VF / (1 + i)^n",
+          "VP = $4.800,00 / (1+0,012)^12 = $4.159,83.",
+          "Interés implícito = $640,17."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor presente",
+              "monto": 4159.825256,
+              "tipo": "entrada"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Vencimiento",
+              "monto": -4800.0,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Interés implícito",
+            "valor": "$640,17"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t5": {
+      "datos": {
+        "deuda_hoy": 2500,
+        "deuda_futura": 1800,
+        "mes_deuda_futura": 4,
+        "pago_hoy": 2000,
+        "mes_focal": 6,
+        "tasa_mensual": 1.8
+      },
+      "respuesta": {
+        "titulo": "Pago pendiente X",
+        "resultado": "$2.421,87",
+        "pasos": [
+          "Deuda actual al mes 6: $2.500,00 × (1+i)^6 = $2.782,45.",
+          "Deuda del mes 4 al mes 6: $1.800,00 × (1+i)^(6−4) = $1.865,38.",
+          "Pago inicial trasladado al mes 6: $2.000,00 × (1+i)^6 = $2.225,96.",
+          "X = $2.782,45 + $1.865,38 − $2.225,96 = $2.421,87."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Deuda 1",
+              "monto": 2500.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Pago hoy",
+              "monto": -2000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Deuda 2",
+              "monto": 1800.0,
+              "tipo": "deuda"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Pago X",
+              "monto": -2421.872313,
+              "tipo": "pago"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "t6": {
+      "datos": {
+        "hoy": 1000,
+        "futuro": 1200,
+        "meses": 12,
+        "tasa_ilustrativa": 1
+      },
+      "respuesta": {
+        "titulo": "Valor equivalente al mes futuro",
+        "resultado": "$2.326,83",
+        "pasos": [
+          "No se suman montos con fechas distintas sin convertirlos al mismo momento.",
+          "Para comparar al mes 12: $1.000,00 × (1+0,01)^12 + $1.200,00 = $2.326,83.",
+          "Para comparar hoy: $1.000,00 + $1.200,00 / (1+0,01)^12 = $2.064,94.",
+          "La suma directa $2.200,00 no es una valoración financieramente equivalente."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Dinero hoy",
+              "monto": 1000.0,
+              "tipo": "entrada"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Dinero futuro",
+              "monto": 1200.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "El enunciado NO proporciona una tasa. El 1 % mensual mostrado es una suposición didáctica editable, tomada del Excel; no es una tasa dada por la docente.",
+        "secundarios": [
+          {
+            "etiqueta": "Equivalente hoy",
+            "valor": "$2.064,94"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t7": {
+      "datos": {
+        "oferta_a": 3600,
+        "oferta_b": 4000,
+        "meses": 9,
+        "tasa_mensual": 1.1
+      },
+      "respuesta": {
+        "titulo": "Oferta con mayor valor hoy: Oferta B",
+        "resultado": "$3.624,93",
+        "pasos": [
+          "Oferta A hoy: $3.600,00.",
+          "Oferta B hoy: $4.000,00 / (1+0,011)^9 = $3.624,93.",
+          "Diferencia B − A = $24,93; gana Oferta B."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Oferta A",
+              "monto": 3600.0,
+              "tipo": "entrada"
+            },
+            {
+              "t": 9.0,
+              "etiqueta": "Oferta B",
+              "monto": 4000.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Valor presente de B",
+            "valor": "$3.624,93"
+          },
+          {
+            "etiqueta": "Diferencia B − A",
+            "valor": "$24,93"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t8": {
+      "datos": {
+        "capital_inicial": 2200,
+        "monto_final": 2600,
+        "meses": 10
+      },
+      "respuesta": {
+        "titulo": "Tasa efectiva mensual",
+        "resultado": "1,6846 % mensual",
+        "pasos": [
+          "i = (VF / VP)^(1 / n) − 1",
+          "i = ($2.600,00 / $2.200,00)^(1/10) − 1 = 1,6846 % mensual.",
+          "Tasa efectiva anual equivalente = (1+i)^12 − 1 = 22,1971 %.",
+          "Comprobación: $2.200,00 × (1+i)^10 = $2.600,00."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Inversión inicial",
+              "monto": -2200.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 10.0,
+              "etiqueta": "Monto final",
+              "monto": 2600.0,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Tasa efectiva anual",
+            "valor": "22,1971 %"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "t9": {
+      "datos": {
+        "pago_1": 700,
+        "mes_1": 2,
+        "pago_2": 900,
+        "mes_2": 5,
+        "pago_3": 1100,
+        "mes_focal": 8,
+        "tasa_mensual": 1
+      },
+      "respuesta": {
+        "titulo": "Equivalente de tres pagos al mes focal",
+        "resultado": "$2.770,34",
+        "pasos": [
+          "Pago 1 del mes 2: $700,00 × (1+i)^(8−2) = $743,06.",
+          "Pago 2 del mes 5: $900,00 × (1+i)^(8−5) = $927,27.",
+          "Pago 3 (ya en fecha focal): $1.100,00.",
+          "Valor equivalente: $743,06 + $927,27 + $1.100,00 = $2.770,34."
+        ],
+        "grafico": {
+          "unidad": "meses",
+          "eventos": [
+            {
+              "t": 2.0,
+              "etiqueta": "Pago 1",
+              "monto": -700.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Pago 2",
+              "monto": -900.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Pago 3",
+              "monto": -1100.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Fecha focal",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [],
+        "tabla": []
+      }
+    },
+    "te1": {
+      "datos": {
+        "tasa_nominal": 18,
+        "capitalizaciones": 6
+      },
+      "respuesta": {
+        "titulo": "Tasa efectiva anual equivalente",
+        "resultado": "19,4052 % anual",
+        "pasos": [
+          "La tasa nominal anual convertible m veces se transforma en tasa por período: i = j / m.",
+          "i = 0,18 / 6 = 0,03, equivalente a 3 % por período.",
+          "Tasa efectiva anual: TEA = (1 + j/m)^m − 1.",
+          "TEA = (1 + 0,03)^6 − 1 = 19,4052 % anual."
+        ],
+        "grafico": {
+          "unidad": "capitalizaciones",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Inicio",
+              "monto": -1000.0,
+              "tipo": "salida"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Monto equivalente",
+              "monto": 1194.052297,
+              "tipo": "entrada"
+            }
+          ]
+        },
+        "nota": "",
+        "secundarios": [
+          {
+            "etiqueta": "Tasa efectiva por período",
+            "valor": "3 %"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "a1": {
+      "datos": {
+        "renta": 250,
+        "tasa_periodica": 1,
+        "periodos": 12
+      },
+      "respuesta": {
+        "titulo": "Valor presente de anualidad ordinaria (vencida)",
+        "resultado": "$2.813,77",
+        "pasos": [
+          "Los pagos se hacen al final de cada período: n = 12, renta = $250,00.",
+          "Tasa por período: i = 1 % = 0,01 en decimal.",
+          "Fórmula: C = R × [1 − (1+i)^(-n)] / i.",
+          "Valor presente: suma de cada renta descontada = $2.813,77.",
+          "Monto al final del período 12: suma de cada renta capitalizada = $3.170,63.",
+          "Resultado buscado: $2.813,77."
+        ],
+        "grafico": {
+          "unidad": "períodos",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Fecha focal VP",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 1.0,
+              "etiqueta": "Renta 1",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Renta 2",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Renta 3",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Renta 4",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Renta 5",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Renta 6",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 7.0,
+              "etiqueta": "Renta 7",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Renta 8",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 9.0,
+              "etiqueta": "Renta 9",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 10.0,
+              "etiqueta": "Renta 10",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 11.0,
+              "etiqueta": "Renta 11",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Renta 12",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Fecha focal VF",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "secundarios": [
+          {
+            "etiqueta": "Valor presente",
+            "valor": "$2.813,77"
+          },
+          {
+            "etiqueta": "Valor futuro",
+            "valor": "$3.170,63"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "a2": {
+      "datos": {
+        "renta": 250,
+        "tasa_periodica": 1,
+        "periodos": 12
+      },
+      "respuesta": {
+        "titulo": "Monto futuro de anualidad ordinaria (vencida)",
+        "resultado": "$3.170,63",
+        "pasos": [
+          "Los pagos se hacen al final de cada período: n = 12, renta = $250,00.",
+          "Tasa por período: i = 1 % = 0,01 en decimal.",
+          "Fórmula: M = R × [(1+i)^n − 1] / i.",
+          "Valor presente: suma de cada renta descontada = $2.813,77.",
+          "Monto al final del período 12: suma de cada renta capitalizada = $3.170,63.",
+          "Resultado buscado: $3.170,63."
+        ],
+        "grafico": {
+          "unidad": "períodos",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Fecha focal VP",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 1.0,
+              "etiqueta": "Renta 1",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Renta 2",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Renta 3",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Renta 4",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Renta 5",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Renta 6",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 7.0,
+              "etiqueta": "Renta 7",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Renta 8",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 9.0,
+              "etiqueta": "Renta 9",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 10.0,
+              "etiqueta": "Renta 10",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 11.0,
+              "etiqueta": "Renta 11",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Renta 12",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Fecha focal VF",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "secundarios": [
+          {
+            "etiqueta": "Valor presente",
+            "valor": "$2.813,77"
+          },
+          {
+            "etiqueta": "Valor futuro",
+            "valor": "$3.170,63"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "a3": {
+      "datos": {
+        "renta": 250,
+        "tasa_periodica": 1,
+        "periodos": 12
+      },
+      "respuesta": {
+        "titulo": "Valor presente de anualidad anticipada",
+        "resultado": "$2.841,91",
+        "pasos": [
+          "Los pagos se hacen al inicio de cada período: n = 12, renta = $250,00.",
+          "Tasa por período: i = 1 % = 0,01 en decimal.",
+          "Fórmula: C = R × [1 − (1+i)^(-n)] / i × (1+i).",
+          "Valor presente: suma de cada renta descontada = $2.841,91.",
+          "Monto al final del período 12: suma de cada renta capitalizada = $3.202,33.",
+          "Resultado buscado: $2.841,91."
+        ],
+        "grafico": {
+          "unidad": "períodos",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Fecha focal VP",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Renta 1",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 1.0,
+              "etiqueta": "Renta 2",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Renta 3",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Renta 4",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Renta 5",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Renta 6",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Renta 7",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 7.0,
+              "etiqueta": "Renta 8",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Renta 9",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 9.0,
+              "etiqueta": "Renta 10",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 10.0,
+              "etiqueta": "Renta 11",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 11.0,
+              "etiqueta": "Renta 12",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Fecha focal VF",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "secundarios": [
+          {
+            "etiqueta": "Valor presente",
+            "valor": "$2.841,91"
+          },
+          {
+            "etiqueta": "Valor futuro",
+            "valor": "$3.202,33"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "a4": {
+      "datos": {
+        "renta": 250,
+        "tasa_periodica": 1,
+        "periodos": 12
+      },
+      "respuesta": {
+        "titulo": "Monto futuro de anualidad anticipada",
+        "resultado": "$3.202,33",
+        "pasos": [
+          "Los pagos se hacen al inicio de cada período: n = 12, renta = $250,00.",
+          "Tasa por período: i = 1 % = 0,01 en decimal.",
+          "Fórmula: M = R × [(1+i)^n − 1] / i × (1+i).",
+          "Valor presente: suma de cada renta descontada = $2.841,91.",
+          "Monto al final del período 12: suma de cada renta capitalizada = $3.202,33.",
+          "Resultado buscado: $3.202,33."
+        ],
+        "grafico": {
+          "unidad": "períodos",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Fecha focal VP",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 0.0,
+              "etiqueta": "Renta 1",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 1.0,
+              "etiqueta": "Renta 2",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Renta 3",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Renta 4",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Renta 5",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Renta 6",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 6.0,
+              "etiqueta": "Renta 7",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 7.0,
+              "etiqueta": "Renta 8",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 8.0,
+              "etiqueta": "Renta 9",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 9.0,
+              "etiqueta": "Renta 10",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 10.0,
+              "etiqueta": "Renta 11",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 11.0,
+              "etiqueta": "Renta 12",
+              "monto": -250.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 12.0,
+              "etiqueta": "Fecha focal VF",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "Práctica didáctica creada a partir de las fórmulas de lc1.pdf; no es uno de los dos ejercicios de Excel asignados al Grupo 13.",
+        "secundarios": [
+          {
+            "etiqueta": "Valor presente",
+            "valor": "$2.841,91"
+          },
+          {
+            "etiqueta": "Valor futuro",
+            "valor": "$3.202,33"
+          }
+        ],
+        "tabla": []
+      }
+    },
+    "g1": {
+      "datos": {
+        "primer_pago": 1000,
+        "incremento": 200,
+        "tasa_periodica": 10,
+        "periodos": 5
+      },
+      "respuesta": {
+        "titulo": "Gradiente aritmético: mantenimiento creciente o decreciente",
+        "resultado": "$5.163,15",
+        "pasos": [
+          "Serie de pagos periódicos: Aₜ = $1.000,00 + (t−1) × $200,00.",
+          "Tasa de interés periódica: 10 %.",
+          "Valor presente = suma desde t=1 hasta n de [pago_t / (1+i)^t].",
+          "VP = $5.163,15.",
+          "Valor futuro al final del último período = suma de [pago_t × (1+i)^(n−t)].",
+          "VF = $8.315,30."
+        ],
+        "grafico": {
+          "unidad": "años",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor presente",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 1.0,
+              "etiqueta": "Pago año 1",
+              "monto": -1000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Pago año 2",
+              "monto": -1200.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Pago año 3",
+              "monto": -1400.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Pago año 4",
+              "monto": -1600.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Pago año 5",
+              "monto": -1800.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 5.0,
+              "etiqueta": "Valor futuro",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "Ejercicio del PDF lc2, páginas 9 y 10. En la página 10 se muestra una fórmula geométrica junto a un ejemplo aritmético; aquí se usa correctamente la regla aritmética de la página 6.",
+        "secundarios": [
+          {
+            "etiqueta": "Valor futuro al final",
+            "valor": "$8.315,30"
+          }
+        ],
+        "tabla": [
+          {
+            "concepto": "Pago 1",
+            "dato": "$1.000,00",
+            "resultado": "$909,09"
+          },
+          {
+            "concepto": "Pago 2",
+            "dato": "$1.200,00",
+            "resultado": "$991,74"
+          },
+          {
+            "concepto": "Pago 3",
+            "dato": "$1.400,00",
+            "resultado": "$1.051,84"
+          },
+          {
+            "concepto": "Pago 4",
+            "dato": "$1.600,00",
+            "resultado": "$1.092,82"
+          },
+          {
+            "concepto": "Pago 5",
+            "dato": "$1.800,00",
+            "resultado": "$1.117,66"
+          }
+        ],
+        "tabla_encabezados": [
+          "Período",
+          "Pago",
+          "Valor presente"
+        ]
+      }
+    },
+    "g2": {
+      "datos": {
+        "primer_pago": 1000,
+        "crecimiento": 5,
+        "tasa_periodica": 10,
+        "periodos": 4
+      },
+      "respuesta": {
+        "titulo": "Gradiente geométrico: pagos que varían porcentualmente",
+        "resultado": "$3.395,86",
+        "pasos": [
+          "Serie de pagos periódicos: Aₜ = $1.000,00 × (1 + 0,05)^(t−1).",
+          "Tasa de interés periódica: 10 %.",
+          "Valor presente = suma desde t=1 hasta n de [pago_t / (1+i)^t].",
+          "VP = $3.395,86.",
+          "Valor futuro al final del último período = suma de [pago_t × (1+i)^(n−t)].",
+          "VF = $4.971,88."
+        ],
+        "grafico": {
+          "unidad": "años",
+          "eventos": [
+            {
+              "t": 0.0,
+              "etiqueta": "Valor presente",
+              "monto": 0.0,
+              "tipo": "focal"
+            },
+            {
+              "t": 1.0,
+              "etiqueta": "Pago año 1",
+              "monto": -1000.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 2.0,
+              "etiqueta": "Pago año 2",
+              "monto": -1050.0,
+              "tipo": "pago"
+            },
+            {
+              "t": 3.0,
+              "etiqueta": "Pago año 3",
+              "monto": -1102.5,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Pago año 4",
+              "monto": -1157.625,
+              "tipo": "pago"
+            },
+            {
+              "t": 4.0,
+              "etiqueta": "Valor futuro",
+              "monto": 0.0,
+              "tipo": "focal"
+            }
+          ]
+        },
+        "nota": "Práctica didáctica basada en la secuencia de lc2.pdf, página 7; la tasa financiera es un dato de práctica, no un enunciado oficial.",
+        "secundarios": [
+          {
+            "etiqueta": "Valor futuro al final",
+            "valor": "$4.971,88"
+          }
+        ],
+        "tabla": [
+          {
+            "concepto": "Pago 1",
+            "dato": "$1.000,00",
+            "resultado": "$909,09"
+          },
+          {
+            "concepto": "Pago 2",
+            "dato": "$1.050,00",
+            "resultado": "$867,77"
+          },
+          {
+            "concepto": "Pago 3",
+            "dato": "$1.102,50",
+            "resultado": "$828,32"
+          },
+          {
+            "concepto": "Pago 4",
+            "dato": "$1.157,63",
+            "resultado": "$790,67"
+          }
+        ],
+        "tabla_encabezados": [
+          "Período",
+          "Pago",
+          "Valor presente"
+        ]
+      }
+    }
+  }
+}

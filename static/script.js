@@ -321,7 +321,7 @@ function pintarResultado(caja,data) {
   if(data.nota)caja.appendChild(nodo('p',data.nota,'resultado-nota'));
   caja.hidden=false;
 }
-function crearEjercicio(e) {
+function crearEjercicio(e, solucionOriginal) {
   const id=e.numero??e.codigo;
   const article=nodo('article',null,'ejercicio');article.id='ejercicio-'+id;
   const encabezado=nodo('div',null,'ejercicio-head');const nombres=nodo('div');nombres.appendChild(nodo('span',e.numero?'EJERCICIO '+e.numero:e.fuente?.split(' · ')[0]||'EJERCICIO','numero-ejercicio'));nombres.appendChild(nodo('h3',e.titulo));encabezado.appendChild(nombres);encabezado.appendChild(nodo('span',e.tipo,'tipo-ejercicio'));article.appendChild(encabezado);
@@ -343,8 +343,34 @@ function crearEjercicio(e) {
   const resultado=nodo('div',null,'resultado');resultado.hidden=true;resultado.setAttribute('aria-live','polite');article.appendChild(resultado);article.appendChild(plot);
   const valores=()=>{const d={};new FormData(form).forEach((v,k)=>{d[k]=Number(v)});return d;};
   const base=()=>e.numero?grafoAntiguo(e.numero,valores()):(e.api==='unidad2'?grafoUnidad2(e.codigo,valores()):grafoNuevo(e.codigo,valores()));
+  // Cada ejercicio muestra la solución completa del enunciado desde su primera carga.
+  // Los resultados están calculados con el mismo motor FastAPI (archivo de datos estático).
+  const avisoCambio=nodo('p','Los datos han cambiado. Pulsa «Calcular y ver procedimiento» para actualizar el resultado.','solucion-pendiente');
+  avisoCambio.hidden=true;
+  form.after(avisoCambio);
+  const coincideOriginal=()=>solucionOriginal &&
+    Object.keys(valores()).every(clave=>Number(solucionOriginal.datos?.[clave])===valores()[clave]);
+  const mostrarSolucionOriginal=()=>{
+    if(!coincideOriginal()) return false;
+    pintarResultado(resultado,solucionOriginal.respuesta);
+    resultado.classList.add('solucion-original');
+    resultado.insertBefore(nodo('p','SOLUCIÓN COMPLETA · DATOS DEL ENUNCIADO','solucion-insignia'),resultado.firstChild);
+    avisoCambio.hidden=true;
+    return true;
+  };
   dibujarLinea(plot,base());
-  form.addEventListener('input',()=>{resultado.hidden=true;error.hidden=true;dibujarLinea(plot,base());});
+  if(solucionOriginal && !mostrarSolucionOriginal()) {
+    avisoCambio.textContent='La solución inicial no coincide con los datos de este ejercicio. Utiliza «Calcular y ver procedimiento».';
+    avisoCambio.hidden=false;
+  }
+  form.addEventListener('input',()=>{
+    error.hidden=true;
+    resultado.hidden=true;
+    resultado.classList.remove('solucion-original');
+    avisoCambio.hidden=!solucionOriginal;
+    dibujarLinea(plot,base());
+    if(solucionOriginal) mostrarSolucionOriginal();
+  });
   form.addEventListener('submit',async(ev)=>{
     ev.preventDefault();if(!form.reportValidity())return;
     boton.disabled=true;boton.textContent='Calculando…';error.hidden=true;resultado.hidden=true;
@@ -354,7 +380,8 @@ function crearEjercicio(e) {
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const json=await response.json();
       if(!response.ok){const detalle=typeof json.detail==='string'?json.detail:json.detail?.[0]?.msg||'Revisa los valores.';throw new Error(detalle);}
-      pintarResultado(resultado,json);dibujarLinea(plot,json.grafico||base());
+      pintarResultado(resultado,json);resultado.classList.remove('solucion-original');
+      avisoCambio.hidden=true;dibujarLinea(plot,json.grafico||base());
     }catch(err){error.textContent='No se pudo calcular: '+err.message;error.hidden=false;}
     finally{boton.disabled=false;boton.textContent='Calcular y ver procedimiento';}
   });
@@ -367,8 +394,15 @@ async function iniciar() {
     const extraResp=await fetch('/static/catalogo_unidad2.json?v=parcial-4');
     if(!extraResp.ok) throw new Error('No se pudo cargar el catálogo de anualidades y gradientes.');
     const unidad2=await extraResp.json();
+    const solucionesResp=await fetch('/static/soluciones_originales.json?v=soluciones-30-1');
+    if(!solucionesResp.ok) throw new Error('No se pudieron cargar los ejercicios resueltos.');
+    const solucionesJson=await solucionesResp.json();
+    const soluciones=solucionesJson.ejercicios || {};
     const todos=[...ejercicios,...nuevos,...unidad2];
-    for(const e of todos){const cont=document.getElementById(e.contenedor);if(cont)cont.appendChild(crearEjercicio(e));}
+    for(const e of todos){
+      const cont=document.getElementById(e.contenedor);
+      if(cont)cont.appendChild(crearEjercicio(e,soluciones[String(e.numero??e.codigo)]));
+    }
     if(window.matchMedia('(max-width: 820px)').matches && !location.hash){
       document.getElementById('nav-simple').open=false;
     }

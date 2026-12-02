@@ -1,0 +1,28 @@
+ACTUALIZACIÓN — SOLUCIONES VISIBLES DE 30 EJERCICIOS
+
+Problema corregido: en la versión anterior las soluciones y los procedimientos estaban ocultos hasta pulsar «Calcular y ver procedimiento».
+
+Ahora los 30 ejercicios muestran directamente su resultado y sus pasos con los datos originales. Si se modifica un dato, el resultado original se oculta y se indica que se debe volver a calcular. Se conservan los 30 diagramas de tiempo, las 30 calculadoras y los cuatro bloques del menú.
+
+ARCHIVOS QUE DEBES COPIAR
+- static/script.js
+- static/style.css
+- static/soluciones_originales.json   (NUEVO)
+- templates/index.html
+
+1. Descomprime el archivo ZIP.
+2. Abre D:\desarrollo\Proyecto_Economia.
+3. Copia las carpetas static y templates dentro, aceptando REEMPLAZAR archivos.
+4. NO borres .git ni .venv.
+5. En la terminal de VS Code ejecuta:
+
+   git status
+   git add static/script.js static/style.css static/soluciones_originales.json templates/index.html
+   git commit -m "Muestra resueltos los 30 ejercicios desde el inicio"
+   git push origin main
+
+6. Abre Render > Deploys y verifica que el nuevo despliegue aparezca como Live.
+7. Abre la misma página web y pulsa Ctrl+F5.
+
+NOTA ACADEMICA:
+El PDF lc1 de anualidades no proporciona los dos enunciados numéricos asignados al Grupo 13. Las cuatro calculadoras de anualidades incluidas en la versión anterior siguen siendo prácticas didácticas identificadas claramente como ejemplos, y no se presentan como ejercicios oficiales.
